@@ -323,7 +323,9 @@
 
         // Dropbox is super buggy and actually loses files when they're moved/trashed quickly
         BOOL isDropboxFolder = [fm fileExistsAtPath:[enclosingDir URLByAppendingPathComponent:@".dropbox"].path] || [filePath.path containsString: @"/Dropbox/"];
-        IOWarn("Detected path %@ is inside Dropbox. Will try to avoid Dropbox's bugs.", filePath);
+        if (isDropboxFolder) {
+            IOWarn("Detected path %@ is inside Dropbox. Will try to avoid Dropbox's bugs.", filePath);
+        }
 
         if (![fm isWritableFileAtPath:enclosingDir.path]) {
             IOWarn("The file %@ is in non-writeable directory %@", filePath.path, enclosingDir.path);
@@ -594,6 +596,14 @@
         BOOL removePNGChunks = [defs boolForKey:@"PngOutRemoveChunks"];
 
         if (level < 4 && zopfliEnabled) {
+            pngoutEnabled = NO;
+        }
+
+        // Zopfli and PNGOUT are single-threaded and 10-40x slower than OxiPNG, yet after
+        // OxiPNG they rarely save more than a fraction of a percent. Below the "Extra" level,
+        // leave them to OxiPNG so that large batches finish many times faster.
+        if (level < 4 && oxipngEnabled) {
+            zopfliEnabled = NO;
             pngoutEnabled = NO;
         }
 

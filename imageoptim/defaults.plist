@@ -11,7 +11,7 @@
 	<key>AdvPngEnabled</key>
 	<true/>
 	<key>AdvPngLevel</key>
-	<real>4</real>
+	<real>2</real>
 	<key>JpegOptimEnabled</key>
 	<true/>
 	<key>JpegTranStripAll</key>
