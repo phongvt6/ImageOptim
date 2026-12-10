@@ -8,4 +8,6 @@
 #import "Worker.h"
 
 @interface PngToJpegWorker : Worker
+/** Lossy minification is on: the JPEG tools will compress the JPEG further */
+@property (nonatomic) BOOL lossy;
 @end

@@ -695,6 +695,7 @@
 
         if ([defs boolForKey:@"ConvertPngPhotosToJpeg"]) {
             converter = [[PngToJpegWorker alloc] initWithFile:self];
+            converter.lossy = lossyEnabled;
             [runFirst addObject:converter];
         }
 

@@ -13,9 +13,11 @@ ImagoOptim PVT là bản chỉnh sửa của ImageOptim 1.9.3 do Phong Vt thực
 ### Chuyển ảnh chụp lưu dạng PNG sang JPEG
 
 - Tuỳ chọn mới trong Settings → Quality: **Convert photos saved as PNG to JPEG**. Mặc định tắt.
-- Khi bật, app xem từng ảnh PNG và chỉ chuyển ảnh chụp: ảnh không có phần trong suốt, từ khoảng 500×500 điểm ảnh trở lên, và bản JPEG nhỏ hơn 40% bản PNG. Chữ, biểu đồ, logo, ảnh chụp màn hình và icon trong suốt vẫn giữ PNG, vì JPEG làm nhoè nét chữ và đường viền.
-- Ảnh PNG chứa chữ nhưng lưu không nén (rất nặng) cũng không bị nhầm là ảnh chụp: app so bản JPEG với bản PNG đã nén đúng cách, không chỉ với file gốc.
-- Ảnh được chuyển ở chất lượng cao, rồi nén tiếp theo mức JPEG quality như mọi ảnh JPEG khác. Lần thử: một ảnh chụp 2000×1333 từ 2,2 MB còn 69 KB; một ảnh 1812×2000 từ 3,5 MB còn 266 KB. Mắt thường không phân biệt được với bản gốc (PSNR 43–50 dB). Màu giữ đúng, kể cả ảnh có hồ sơ màu Display P3.
+- Khi bật, app xem từng ảnh PNG và chỉ chuyển ảnh chụp: ảnh không có phần trong suốt, từ khoảng 500×500 điểm ảnh trở lên, và có nội dung kiểu ảnh chụp. Chữ, biểu đồ, logo, ảnh chụp màn hình và icon trong suốt vẫn giữ PNG, vì JPEG làm nhoè nét chữ và đường viền.
+- Cách nhận ra ảnh chụp: app thu nhỏ ảnh còn một nửa rồi lưu thử cả JPEG lẫn PNG. Với ảnh chụp, bản JPEG chỉ bằng 3–18% bản PNG; với chữ, biểu đồ, giao diện thì từ 38% tới gấp đôi. Thu nhỏ trước giúp nhận đúng cả những ảnh PNG đã được nén giảm màu từ trước (các lần chạy ImagoOptim với lossy bật), vốn có lớp nhiễu li ti khiến JPEG kém hiệu quả nếu so ở cỡ thật.
+- Ảnh PNG chứa chữ nhưng lưu không nén (rất nặng) cũng không bị nhầm là ảnh chụp.
+- Ảnh được chuyển ở chất lượng cao, rồi nén tiếp theo mức JPEG quality như mọi ảnh JPEG khác. Lần thử với lossy bật: một ảnh chụp 2000×1333 từ 2,2 MB còn 67 KB; một ảnh 1812×2000 từ 3,5 MB còn 259 KB; cùng ảnh đó nhưng là PNG đã nén giảm màu từ trước: 674 KB còn 70 KB. Mắt thường không phân biệt được với bản gốc (PSNR 40–50 dB). Với ảnh PNG đã giảm màu, bản JPEG còn gần bản gốc hơn chính file PNG đó, vì JPEG làm mịn lớp nhiễu. Màu giữ đúng, kể cả ảnh có hồ sơ màu Display P3.
+- Khi tắt lossy, JPEG không được nén thêm, nên app chỉ chuyển khi bản JPEG nhỏ hơn 60% bản PNG; khi bật lossy thì chỉ cần nhỏ hơn 90%, vì sau đó JPEG còn nhỏ đi nhiều lần nữa.
 - `IMG.png` thành `IMG.jpg`. Nếu đã có `IMG.jpg` thì đặt tên `IMG-1.jpg`, không ghi đè file nào. Ngày tạo, ngày sửa, quyền truy cập và tag Finder giữ như file gốc.
 - File PNG gốc được chuyển vào Thùng rác. **Revert to Original** (menu File) đưa file PNG về chỗ cũ và đưa file JPEG vào Thùng rác.
 - Lưu ý: vì đuôi file đổi, trang web, tài liệu hay danh mục nào đang dẫn tới `IMG.png` sẽ không tìm thấy ảnh nữa. Nên bật cho thư mục ảnh lưu trữ, không bật cho thư mục mã nguồn website.

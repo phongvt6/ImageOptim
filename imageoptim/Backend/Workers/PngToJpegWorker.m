@@ -1,10 +1,13 @@
 //
 //  PngToJpegWorker.m
 //
-//  A PNG is converted only if JPEG suits it: it has no transparency, it is not tiny, and as JPEG
-//  it gets at most 40% of the size of the PNG. Photos (even black-and-white ones) come out at
-//  15-35% of the PNG; text, charts, logos and screenshots stay larger than 50%, often larger than
-//  the PNG itself, because JPEG blurs sharp edges and flat colours compress better in PNG.
+//  A PNG is converted only if it is a photo: no transparency, not tiny, and photo-like content.
+//
+//  Photo-like is judged on a half-size copy, saved as JPEG and as PNG. Halving smooths away the
+//  dithering noise of PNGs that were already reduced to 256 colours (by pngquant), which would
+//  otherwise make even photos compress badly as JPEG. There photos and dithered photos give a
+//  JPEG of 3-18% of the PNG; text, charts, logos and screenshots 38-190%, because JPEG blurs sharp
+//  edges and flat colours compress better in PNG.
 //
 
 #import "PngToJpegWorker.h"
@@ -13,18 +16,26 @@
 #import "../../log.h"
 @import ImageIO;
 
-static const double kJpegQuality = 0.9;  // high, the JPEG optimizers then apply the JPEG quality setting
-static const double kMaxSizeRatio = 0.4; // JPEG must be at most this much of the PNG
-static const size_t kMinPixels = 500 * 500; // smaller images are usually icons and graphics
+static const double kJpegQuality = 0.9;       // high: the JPEG tools then apply the JPEG quality setting
+static const double kMaxPhotoTestRatio = 0.3; // half-size JPEG at most this much of half-size PNG
+static const size_t kMinPixels = 500 * 500;   // smaller images are usually icons and graphics
 
 @implementation PngToJpegWorker
 
 - (NSInteger)settingsIdentifier {
-    return 1; // change when the rules above change, to recheck files that were skipped before
+    // change when the rules above change, to recheck files that were skipped before
+    return self.lossy ? 21 : 20;
 }
 
 - (BOOL)makesNonOptimizingModifications {
     return YES; // lossy, and it has to run before the PNG and JPEG tools
+}
+
+/** The JPEG must be at most this much of the PNG to be worth renaming the file */
+- (double)maxSizeRatio {
+    // With lossy minification the JPEG tools then make it several times smaller still.
+    // Without it, the JPEG stays about this size.
+    return self.lossy ? 0.9 : 0.6;
 }
 
 - (void)run {
@@ -78,7 +89,7 @@ static const size_t kMinPixels = 500 * 500; // smaller images are usually icons 
         return nil;
     }
 
-    if (![self isOpaque:image]) {
+    if (![self isOpaque:image] || ![self looksLikePhoto:image] || [self isCancelled]) {
         return nil;
     }
 
@@ -88,19 +99,34 @@ static const size_t kMinPixels = 500 * 500; // smaller images are usually icons 
         (id)kCGImageDestinationOptimizeColorForSharing : @YES,
     };
     NSData *jpeg = [self encodeImage:nil orSource:source type:@"public.jpeg" options:options];
-    if (!jpeg || jpeg.length > inputSize * kMaxSizeRatio) {
-        return nil;
-    }
-
-    // The PNG could be one saved with little or no compression, which would make even text look
-    // like a photo next to it. Compare with the PNG saved properly too.
-    NSData *png = [self encodeImage:image orSource:NULL type:@"public.png" options:nil];
-    if (!png || jpeg.length > png.length * kMaxSizeRatio) {
+    if (!jpeg || jpeg.length > inputSize * [self maxSizeRatio]) {
         return nil;
     }
 
     IODebug("Converting photo %@ to JPEG: %lu bytes instead of %lu", job.fileName, (unsigned long)jpeg.length, (unsigned long)inputSize);
     return jpeg;
+}
+
+- (BOOL)looksLikePhoto:(CGImageRef)image {
+    const size_t width = CGImageGetWidth(image) / 2, height = CGImageGetHeight(image) / 2;
+    CGColorSpaceRef srgb = CGColorSpaceCreateWithName(kCGColorSpaceSRGB);
+    CGContextRef ctx = CGBitmapContextCreate(NULL, width, height, 8, 0, srgb, (CGBitmapInfo)kCGImageAlphaNoneSkipLast);
+    CGColorSpaceRelease(srgb);
+    if (!ctx) {
+        return NO;
+    }
+    CGContextSetInterpolationQuality(ctx, kCGInterpolationHigh);
+    CGContextDrawImage(ctx, CGRectMake(0, 0, width, height), image);
+    CGImageRef half = CGBitmapContextCreateImage(ctx);
+    CGContextRelease(ctx);
+    if (!half) {
+        return NO;
+    }
+
+    NSData *png = [self encodeImage:half orSource:NULL type:@"public.png" options:nil];
+    NSData *jpeg = [self encodeImage:half orSource:NULL type:@"public.jpeg" options:@{(id)kCGImageDestinationLossyCompressionQuality : @0.8}];
+    CGImageRelease(half);
+    return png && jpeg && jpeg.length <= png.length * kMaxPhotoTestRatio;
 }
 
 - (BOOL)isOpaque:(CGImageRef)image {
