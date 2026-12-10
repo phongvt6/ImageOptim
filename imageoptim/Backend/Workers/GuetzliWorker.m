@@ -9,6 +9,7 @@
 #import "GuetzliWorker.h"
 #import "../Job.h"
 #import "../TempFile.h"
+#import "JpegMetadata.h"
 #import "../../log.h"
 
 @implementation GuetzliWorker
@@ -29,6 +30,12 @@
 }
 
 - (BOOL)optimizeFile:(File *)file toTempPath:(NSURL *)temp {
+    // Guetzli drops the rotation of photos stored sideways, and it can't be safely put back here
+    JpegMetadata *metadata = [JpegMetadata essentialMetadataOfFile:file.path];
+    if (metadata && metadata.orientation != 1) {
+        return NO;
+    }
+
     BOOL smallFile = [file isSmall];
 
     NSMutableArray *args = [NSMutableArray arrayWithObjects:

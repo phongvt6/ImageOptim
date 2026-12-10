@@ -197,8 +197,8 @@
 "809.title" = "Hiển thị các cột thông tin";
 
 
-/* Menu Item "What’s New in ImagoOptim PVT" */
-"pvT-cl-mnu.title" = "Có gì mới trong ImagoOptim PVT";
+/* Menu Item "What’s New in ImageOptim PVT" */
+"pvT-cl-mnu.title" = "Có gì mới trong ImageOptim PVT";
 
 /* Class = "NSButtonCell"; title = "Clear Completed"; ObjectID = "pvT-clr-cel"; */
 "pvT-clr-cel.title" = "Xoá ảnh đã xong";

@@ -20,7 +20,7 @@
 "File is neither PNG, GIF nor JPEG" = "Tiedosto ei ole PNG, GIF tai JPEG";
 
 /* status bar */
-"ImageOptim will quit when optimizations are complete" = "ImagoOptim PVT sulkeutuu, kun optimoinnit ovat valmiit";
+"ImageOptim will quit when optimizations are complete" = "ImageOptim PVT sulkeutuu, kun optimoinnit ovat valmiit";
 
 /* tooltip */
 "Inspecting file" = "Tutkitaan tiedostoa";

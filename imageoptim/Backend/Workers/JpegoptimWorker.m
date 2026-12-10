@@ -7,6 +7,7 @@
 #import "JpegoptimWorker.h"
 #import "../Job.h"
 #import "../TempFile.h"
+#import "JpegMetadata.h"
 #import "../../log.h"
 
 @implementation JpegoptimWorker
@@ -37,6 +38,7 @@
     }
 
     BOOL lossy = maxquality > 10 && maxquality < 100;
+    JpegMetadata *keep = strip ? [JpegMetadata essentialMetadataOfFile:file.path] : nil;
 
     NSMutableArray *args = [NSMutableArray arrayWithObjects:
                             strip ? @"--strip-all" : @"--strip-none",
@@ -64,6 +66,13 @@
     [task waitUntilExit];
 
     [commandHandle closeFile];
+
+    if (keep && fileSizeOptimized) {
+        fileSizeOptimized = [keep restoreInFile:temp];
+        if (!fileSizeOptimized) {
+            return NO;
+        }
+    }
 
     BOOL isSignificantlySmaller;
     @synchronized(file) {

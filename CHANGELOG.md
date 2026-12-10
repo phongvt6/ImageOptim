@@ -4,9 +4,43 @@ rồi tăng PVTVersion trong imageoptim/Info.plist cho khớp.
 App chỉ hiểu: tiêu đề (#, ##, ###), gạch đầu dòng (- ), **đậm**, `mã`, [chữ](link).
 -->
 
-# Có gì mới trong ImagoOptim PVT
+# Có gì mới trong ImageOptim PVT
 
-ImagoOptim PVT là bản chỉnh sửa của ImageOptim 1.9.3 do Phong Vt thực hiện. Bản mới nhất nằm trên cùng. Mã nguồn: [github.com/phongvt6/ImageOptim](https://github.com/phongvt6/ImageOptim), nhánh `chay-song-song`.
+ImageOptim PVT là bản chỉnh sửa của ImageOptim 1.9.3 do Phong Vt thực hiện. Bản mới nhất nằm trên cùng. Mã nguồn: [github.com/phongvt6/ImageOptim](https://github.com/phongvt6/ImageOptim), nhánh `chay-song-song`.
+
+## PVT 1.4 — 10/12/2026
+
+### Giữ đúng màu và chiều xoay khi xoá metadata JPEG
+
+- Lỗi cũ: tuỳ chọn **Strip JPEG metadata** (mặc định bật) xoá luôn hồ sơ màu và cờ xoay ảnh.
+- Hậu quả 1: ảnh chụp iPhone dùng dải màu Display P3 nên bị nhạt đi. Thử với một ảnh, độ đậm màu giảm 11,5%: xe xanh, áo, biển hiệu đỏ trông bạc màu.
+- Hậu quả 2: ảnh chụp dọc được lưu nằm ngang kèm cờ "xoay 90°", nên sau khi nén lại hiện nằm ngang.
+- Giờ app vẫn xoá EXIF, GPS, thông tin máy chụp, ảnh HDR kèm theo…, nhưng giữ lại hồ sơ màu (trừ hồ sơ sRGB, vốn là mặc định) và cờ xoay.
+- Mỗi ảnh nặng thêm khoảng 0,5 KB; ảnh sRGB không thêm byte nào. Với ảnh thử trên, màu chỉ lệch 1,7% (trước là 11,5%), dung lượng không đổi: 6,0 MB còn 2,2 MB.
+- Guetzli (nếu bật) bỏ qua ảnh có cờ xoay, vì công cụ này làm mất cờ đó.
+- Ảnh đã nén bằng bản cũ thì hồ sơ màu đã mất, app không khôi phục được.
+- Dòng chữ trong Settings đổi thành "Strip JPEG metadata (EXIF, GPS, camera details, etc.)".
+
+### Icon riêng cho file đã chuyển sang JPEG
+
+- Trong danh sách, file PNG đã chuyển sang JPEG có icon tròn xanh dương với mũi tên, khác dấu tích xanh lá của file chỉ nén. Bấm tiêu đề cột trạng thái để xếp chúng về một chỗ.
+
+### Tiến độ tính trên mọi ảnh đã thêm
+
+- Dòng trạng thái giờ đếm mọi ảnh đã thêm từ lúc mở app, kể cả ảnh đã bỏ khỏi danh sách bằng Clear Completed. Trước đây, thả thêm thư mục lúc ảnh cuối của lượt trước còn đang nén, hoặc sau khi mọi ảnh đã xong, thì số đếm bắt đầu lại từ thư mục mới, nên trông như các thư mục trước bị mất.
+
+### Báo rõ vì sao ảnh bị dấu ! đỏ
+
+- Dấu ! đỏ nghĩa là app không nén được file đó. Di chuột lên dòng đó để xem lý do.
+- Lý do hay gặp nhất: ảnh tải về mang đuôi `.jpg` nhưng thật ra là WebP hoặc AVIF, hai định dạng app không nén được. Trước đây app chỉ báo chung chung "không phải PNG, GIF hay JPEG"; giờ báo cụ thể, ví dụ "Đây là ảnh WebP mang đuôi .jpg". App cũng nhận ra HEIC, PDF, TIFF, BMP, ICO.
+
+### Ảnh PNG mang đuôi .jpg không bị đổi tên
+
+- Ảnh chụp lưu dạng PNG nhưng đặt tên `.jpg`, khi được chuyển sang JPEG, giờ giữ nguyên tên. Trước đây app lưu thành `TÊN-1.jpg` và đưa file cũ vào Thùng rác, vì tưởng tên `TÊN.jpg` đã có file khác.
+
+### Sửa tên app
+
+- Tên app sửa lại thành **ImageOptim PVT** (trước gõ nhầm thành ImagoOptim). Cài đặt vẫn giữ nguyên, vì mã định danh bên trong không đổi.
 
 ## PVT 1.3 — 10/12/2026
 
@@ -14,7 +48,7 @@ ImagoOptim PVT là bản chỉnh sửa của ImageOptim 1.9.3 do Phong Vt thực
 
 - Tuỳ chọn mới trong Settings → Quality: **Convert photos saved as PNG to JPEG**. Mặc định tắt.
 - Khi bật, app xem từng ảnh PNG và chỉ chuyển ảnh chụp: ảnh không có phần trong suốt, từ khoảng 500×500 điểm ảnh trở lên, và có nội dung kiểu ảnh chụp. Chữ, biểu đồ, logo, ảnh chụp màn hình và icon trong suốt vẫn giữ PNG, vì JPEG làm nhoè nét chữ và đường viền.
-- Cách nhận ra ảnh chụp: app thu nhỏ ảnh còn một nửa rồi lưu thử cả JPEG lẫn PNG. Với ảnh chụp, bản JPEG chỉ bằng 3–18% bản PNG; với chữ, biểu đồ, giao diện thì từ 38% tới gấp đôi. Thu nhỏ trước giúp nhận đúng cả những ảnh PNG đã được nén giảm màu từ trước (các lần chạy ImagoOptim với lossy bật), vốn có lớp nhiễu li ti khiến JPEG kém hiệu quả nếu so ở cỡ thật.
+- Cách nhận ra ảnh chụp: app thu nhỏ ảnh còn một nửa rồi lưu thử cả JPEG lẫn PNG. Với ảnh chụp, bản JPEG chỉ bằng 3–18% bản PNG; với chữ, biểu đồ, giao diện thì từ 38% tới gấp đôi. Thu nhỏ trước giúp nhận đúng cả những ảnh PNG đã được nén giảm màu từ trước (các lần chạy ImageOptim PVT với lossy bật), vốn có lớp nhiễu li ti khiến JPEG kém hiệu quả nếu so ở cỡ thật.
 - Ảnh PNG chứa chữ nhưng lưu không nén (rất nặng) cũng không bị nhầm là ảnh chụp.
 - Ảnh được chuyển ở chất lượng cao, rồi nén tiếp theo mức JPEG quality như mọi ảnh JPEG khác. Lần thử với lossy bật: một ảnh chụp 2000×1333 từ 2,2 MB còn 67 KB; một ảnh 1812×2000 từ 3,5 MB còn 259 KB; cùng ảnh đó nhưng là PNG đã nén giảm màu từ trước: 674 KB còn 70 KB. Mắt thường không phân biệt được với bản gốc (PSNR 40–50 dB). Với ảnh PNG đã giảm màu, bản JPEG còn gần bản gốc hơn chính file PNG đó, vì JPEG làm mịn lớp nhiễu. Màu giữ đúng, kể cả ảnh có hồ sơ màu Display P3.
 - Khi tắt lossy, JPEG không được nén thêm, nên app chỉ chuyển khi bản JPEG nhỏ hơn 60% bản PNG; khi bật lossy thì chỉ cần nhỏ hơn 90%, vì sau đó JPEG còn nhỏ đi nhiều lần nữa.
@@ -29,7 +63,7 @@ ImagoOptim PVT là bản chỉnh sửa của ImageOptim 1.9.3 do Phong Vt thực
 - Đầu dòng trạng thái giờ hiện tiến độ, ví dụ `1.234 of 30.000 files done (4%)`. Phần trăm làm tròn xuống, nên chỉ hiện 100% khi mọi ảnh đều xong.
 - Khi app còn đang quét thư mục, tổng số ảnh có thêm dấu `+` và dòng chữ "still scanning folders", vì tổng vẫn đang tăng.
 - Bấm Clear Completed giữa chừng không làm mất số liệu: ảnh đã bỏ khỏi danh sách vẫn được tính vào tiến độ và vào dung lượng đã tiết kiệm.
-- Số liệu tính theo từng lượt. Thả thêm thư mục khi lượt trước còn chạy thì được cộng dồn vào lượt đó. Thả khi mọi ảnh đã xong thì lô mới được đếm lại từ đầu.
+- Số liệu tính theo từng lượt. Thả thêm thư mục khi lượt trước còn chạy thì được cộng dồn vào lượt đó. Thả khi mọi ảnh đã xong thì lô mới được đếm lại từ đầu. (Từ PVT 1.4: đếm chung cho cả phiên.)
 - Cửa sổ hẹp thì dòng trạng thái bị cắt bớt; di chuột lên để xem đủ.
 
 ### Không bị chậm khi cửa sổ bị che
@@ -80,7 +114,7 @@ ImagoOptim PVT là bản chỉnh sửa của ImageOptim 1.9.3 do Phong Vt thực
 
 ### Tên riêng, không lẫn với app gốc
 
-- Đổi tên thành **ImagoOptim PVT**. Icon có thêm nhãn đỏ "PVT".
+- Đổi tên thành **ImageOptim PVT**. Icon có thêm nhãn đỏ "PVT".
 - Có mã định danh riêng (`io.github.phongvt6.ImagoOptimPVT`): cài đặt và bộ nhớ đệm tách khỏi ImageOptim gốc, cài cả hai cùng lúc cũng không sao.
 - Tắt tự cập nhật từ máy chủ của app gốc và bỏ mục "Check for Updates…", để bản gốc không ghi đè lên bản này.
 - Hộp About và trang GitHub ghi rõ đây là bản chỉnh sửa.

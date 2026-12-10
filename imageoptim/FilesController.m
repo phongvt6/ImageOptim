@@ -311,7 +311,6 @@ static void IOFileStatsAdd(IOFileStats *stats, JobProxy *f) {
         return NO;
     }
 
-    // filesOnly means the files come from scanning a folder dropped earlier, so they join its run
     const NSUInteger run = [self runForFilesAddedByUser:!filesOnly];
 
     NSMutableArray<JobProxy *> *toAdd = [NSMutableArray arrayWithCapacity:[paths count]];
@@ -371,14 +370,11 @@ static void IOFileStatsAdd(IOFileStats *stats, JobProxy *f) {
     return [jobQueue queueCount];
 }
 
-/** The status bar counts the files of one run: files added in one go, plus any added while those
-    are still being optimized. Files added when nothing is left to do start a new run. */
+/** The status bar counts every file added since the app was opened, including the ones Clear
+    Completed has taken off the list. Starting a new count for each folder dropped later made the
+    total look like it lost the earlier folders. */
 - (NSUInteger)runForFilesAddedByUser:(BOOL)byUser {
     @synchronized(self) {
-        if (byUser && [[jobQueue queueCount] integerValue] == 0) {
-            currentRun++;
-            clearedStats = (IOFileStats){0};
-        }
         return currentRun;
     }
 }

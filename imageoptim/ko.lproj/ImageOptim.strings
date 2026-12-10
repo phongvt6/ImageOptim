@@ -17,10 +17,10 @@
 "131.title" = "서비스";
 
 /* Menu Item "Hide ImageOptim" */
-"134.title" = "ImagoOptim PVT 숨기기";
+"134.title" = "ImageOptim PVT 숨기기";
 
 /* Menu Item "Quit ImageOptim" */
-"136.title" = "ImagoOptim PVT 종료";
+"136.title" = "ImageOptim PVT 종료";
 
 /* Menu Item "Hide Others" */
 "145.title" = "기타 숨기기";
@@ -92,7 +92,7 @@
 "505.title" = "도움말";
 
 /* Menu Item "ImageOptim Help" */
-"506.title" = "ImagoOptim PVT 도움말";
+"506.title" = "ImageOptim PVT 도움말";
 
 /* Window Title "About ImageOptim" */
 "526.title" = "ImageOptim에 대한 정보";

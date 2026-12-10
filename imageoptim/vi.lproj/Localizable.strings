@@ -55,3 +55,6 @@
 "%@ of %@+ files done (still scanning folders)" = "Xong %1$@/%2$@+ ảnh (đang quét thư mục)";
 
 "Converted to JPEG with %@. The PNG is in the Trash." = "Đã chuyển sang JPEG bằng %@. File PNG nằm trong Thùng rác.";
+
+/* tooltip: a file named like an image ImageOptim handles, but in another format. 1: format, 2: extension */
+"This file is really %@, despite its .%@ name. Only PNG, JPEG, GIF and SVG can be optimized." = "Đây là ảnh %@ mang đuôi .%@. App chỉ nén được PNG, JPEG, GIF và SVG.";

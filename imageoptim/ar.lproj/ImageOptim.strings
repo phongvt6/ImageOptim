@@ -17,10 +17,10 @@
 "131.title" = "خدمات";
 
 /* Menu Item "Hide ImageOptim" */
-"134.title" = "تصغير ImagoOptim PVT";
+"134.title" = "تصغير ImageOptim PVT";
 
 /* Menu Item "Quit ImageOptim" */
-"136.title" = "إغلاق ImagoOptim PVT";
+"136.title" = "إغلاق ImageOptim PVT";
 
 /* Menu Item "Hide Others" */
 "145.title" = "إخفاء الأخرى";
@@ -53,7 +53,7 @@
 "294.ibExternalAccessibilityDescription" = "الحالة";
 
 /* Menu Item "About ImageOptim" */
-"361.title" = "حول ImagoOptim PVT";
+"361.title" = "حول ImageOptim PVT";
 
 /* Menu Item "Preferences…" */
 "363.title" = "خصائص...";
@@ -116,10 +116,10 @@
 "504.title" = "مساعدة";
 
 /* Menu Item "ImageOptim Help" */
-"506.title" = "مساعدة ImagoOptim PVT";
+"506.title" = "مساعدة ImageOptim PVT";
 
 /* Window Title "About ImageOptim" */
-"526.title" = "حول ImagoOptim PVT";
+"526.title" = "حول ImageOptim PVT";
 
 /* Menu Item "Optimize Again" */
 "593.title" = "تحسين مرة أخرى";

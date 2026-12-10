@@ -348,6 +348,30 @@
     return path;
 }
 
+/** For files that aren't PNG, JPEG, GIF or SVG, the format they really are, if it's a common one.
+    Downloads often keep a .jpg name for WebP or AVIF images. */
+- (nullable NSString *)realFormatName {
+    NSFileHandle *handle = [NSFileHandle fileHandleForReadingFromURL:filePath error:nil];
+    NSData *data = [handle readDataOfLength:32];
+    [handle closeFile];
+    if (data.length < 12) {
+        return nil;
+    }
+    const char *b = data.bytes;
+    if (0 == memcmp(b, "RIFF", 4) && 0 == memcmp(b + 8, "WEBP", 4)) return @"WebP";
+    if (0 == memcmp(b + 4, "ftyp", 4)) { // ISO media: the brands say what it holds
+        NSString *brands = [[NSString alloc] initWithData:[data subdataWithRange:NSMakeRange(8, data.length - 8)] encoding:NSISOLatin1StringEncoding];
+        if ([brands containsString:@"avif"] || [brands containsString:@"avis"]) return @"AVIF";
+        if ([brands containsString:@"heic"] || [brands containsString:@"heix"] || [brands containsString:@"mif1"]) return @"HEIC";
+        return nil;
+    }
+    if (0 == memcmp(b, "%PDF", 4)) return @"PDF";
+    if (0 == memcmp(b, "II*\0", 4) || 0 == memcmp(b, "MM\0*", 4)) return @"TIFF";
+    if (0 == memcmp(b, "BM", 2)) return @"BMP";
+    if (0 == memcmp(b, "\0\0\1\0", 4)) return @"ICO";
+    return nil;
+}
+
 /** A PNG photo converted to JPEG: write NAME.jpg, then move NAME.png to the Trash */
 - (BOOL)saveResultInNewFormat:(File *)fileToSave extension:(NSString *)extension {
     NSFileManager *fm = [NSFileManager defaultManager];
@@ -417,10 +441,13 @@
 - (BOOL)saveResult {
     File *fileToSave = self.wipInput;
     savedInNewFormat = NO;
-    if (fileToSave->fileType == FILETYPE_JPEG && self.unoptimizedInput->fileType == FILETYPE_PNG) {
+    NSString *extension = filePath.pathExtension.lowercaseString;
+    if (fileToSave->fileType == FILETYPE_JPEG && self.unoptimizedInput->fileType == FILETYPE_PNG &&
+        ![extension isEqualToString:@"jpg"] && ![extension isEqualToString:@"jpeg"]) {
         savedInNewFormat = [self saveResultInNewFormat:fileToSave extension:@"jpg"];
         return savedInNewFormat;
     }
+    // A PNG that already had a JPEG name is saved over itself, like any other file
     @try {
         NSFileManager *fm = [NSFileManager defaultManager];
 
@@ -583,7 +610,7 @@
         self.isDone = YES;
         [self stopAllWorkers];
         if (saved && savedInNewFormat) {
-            [self setStatus:@"ok" order:7 text:[NSString stringWithFormat:NSLocalizedString(@"Converted to JPEG with %@. The PNG is in the Trash.", @"tooltip"), bestToolName]];
+            [self setStatus:@"converted" order:8 text:[NSString stringWithFormat:NSLocalizedString(@"Converted to JPEG with %@. The PNG is in the Trash.", @"tooltip"), bestToolName]];
         } else if (saved) {
             [self setStatus:@"ok" order:7 text:[NSString stringWithFormat:NSLocalizedString(@"Optimized successfully with %@", @"tooltip"), bestToolName]];
         } else {
@@ -787,8 +814,14 @@
                 [worker_list addObject:[[SvgcleanerWorker alloc] initWithLossy:lossyEnabled job:self]];
             }
             break;
-        default:
-            [self setError:NSLocalizedString(@"File is neither PNG, GIF nor JPEG", @"tooltip")];
+        default: {
+            NSString *format = [self realFormatName];
+            if (format) {
+                [self setError:[NSString stringWithFormat:NSLocalizedString(@"This file is really %@, despite its .%@ name. Only PNG, JPEG, GIF and SVG can be optimized.", @"tooltip"), format, filePath.pathExtension]];
+            } else {
+                [self setError:NSLocalizedString(@"File is neither PNG, GIF nor JPEG", @"tooltip")];
+            }
+        }
             [self cleanup];
             return;
     }
@@ -963,7 +996,7 @@
 
 - (void)setStatus:(nonnull NSString *)imageName order:(NSInteger)order text:(nonnull NSString *)text {
     // Keep failed status visible instead of replacing with progress/noopt/etc
-    if (self.isFailed && ![imageName isEqualToString:@"ok"] && ![imageName isEqualToString:@"err"]) {
+    if (self.isFailed && ![imageName isEqualToString:@"ok"] && ![imageName isEqualToString:@"converted"] && ![imageName isEqualToString:@"err"]) {
         return;
     }
 

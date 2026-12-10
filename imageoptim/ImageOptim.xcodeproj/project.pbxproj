@@ -39,6 +39,8 @@
 		5A7D24E713E5BC3100815AAA /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = 5A94A03A10275E11005CC9CB /* Localizable.strings */; };
 		5A7D24E813E5BC3100815AAA /* noopt.png in Resources */ = {isa = PBXBuildFile; fileRef = 5A9EE44A0CB59CDC00F08CC5 /* noopt.png */; };
 		5A7D24E913E5BC3100815AAA /* ok.png in Resources */ = {isa = PBXBuildFile; fileRef = 5A9EE44B0CB59CDC00F08CC5 /* ok.png */; };
+		7E0A11C0F00D000000000007 /* converted.png in Resources */ = {isa = PBXBuildFile; fileRef = 7E0A11C0F00D000000000009 /* converted.png */; };
+		7E0A11C0F00D000000000008 /* converted@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = 7E0A11C0F00D000000000010 /* converted@2x.png */; };
 		5A7D24EA13E5BC3100815AAA /* progress.png in Resources */ = {isa = PBXBuildFile; fileRef = 5A9EE4720CB59EC100F08CC5 /* progress.png */; };
 		5A7D24EB13E5BC3100815AAA /* wait.png in Resources */ = {isa = PBXBuildFile; fileRef = 5A9EE44C0CB59CDC00F08CC5 /* wait.png */; };
 		5A7D24EE13E5BC3100815AAA /* dsa_pub.pem in Resources */ = {isa = PBXBuildFile; fileRef = 5AC63C490E9ABF0A0053B879 /* dsa_pub.pem */; };
@@ -61,6 +63,7 @@
 		5ABE157B1AE5073E00861C6B /* GifsicleWorker.m in Sources */ = {isa = PBXBuildFile; fileRef = 5A4DC21A1028AE1800A9DD55 /* GifsicleWorker.m */; };
 		5ABE157C1AE5073E00861C6B /* JpegoptimWorker.m in Sources */ = {isa = PBXBuildFile; fileRef = 5A9E5B2A0CB961E000E05D28 /* JpegoptimWorker.m */; };
 		7E0A11C0F00D000000000001 /* PngToJpegWorker.m in Sources */ = {isa = PBXBuildFile; fileRef = 7E0A11C0F00D000000000003 /* PngToJpegWorker.m */; };
+		7E0A11C0F00D000000000004 /* JpegMetadata.m in Sources */ = {isa = PBXBuildFile; fileRef = 7E0A11C0F00D000000000006 /* JpegMetadata.m */; };
 		5ABE157D1AE5073E00861C6B /* JpegtranWorker.m in Sources */ = {isa = PBXBuildFile; fileRef = 5A6E04420EA40B6A00380DE7 /* JpegtranWorker.m */; };
 		5ABE157E1AE5073E00861C6B /* OxiPngWorker.m in Sources */ = {isa = PBXBuildFile; fileRef = 5A5C29420CB04A0F00FAF446 /* OxiPngWorker.m */; };
 		5ABE157F1AE5073E00861C6B /* PngCrushWorker.m in Sources */ = {isa = PBXBuildFile; fileRef = 5A44F4B30CB1868100BD2884 /* PngCrushWorker.m */; };
@@ -634,6 +637,8 @@
 		5A9E5B2A0CB961E000E05D28 /* JpegoptimWorker.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = JpegoptimWorker.m; sourceTree = "<group>"; };
 		7E0A11C0F00D000000000002 /* PngToJpegWorker.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = PngToJpegWorker.h; sourceTree = "<group>"; };
 		7E0A11C0F00D000000000003 /* PngToJpegWorker.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = PngToJpegWorker.m; sourceTree = "<group>"; };
+		7E0A11C0F00D000000000005 /* JpegMetadata.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = JpegMetadata.h; sourceTree = "<group>"; };
+		7E0A11C0F00D000000000006 /* JpegMetadata.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = JpegMetadata.m; sourceTree = "<group>"; };
 		5A9ED38015F2213F005B8CA5 /* ja */ = {isa = PBXFileReference; lastKnownFileType = folder; name = ja; path = ja.lproj/Help; sourceTree = "<group>"; };
 		5A9ED38215F2214F005B8CA5 /* ja */ = {isa = PBXFileReference; lastKnownFileType = file.plist.strings; name = ja; path = ja.lproj/PrefsController.strings; sourceTree = "<group>"; };
 		5A9ED38415F22153005B8CA5 /* ja */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ja; path = ja.lproj/ImageOptim.strings; sourceTree = "<group>"; };
@@ -641,6 +646,8 @@
 		5A9EE4490CB59CDC00F08CC5 /* err.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = err.png; sourceTree = "<group>"; };
 		5A9EE44A0CB59CDC00F08CC5 /* noopt.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = noopt.png; sourceTree = "<group>"; };
 		5A9EE44B0CB59CDC00F08CC5 /* ok.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = ok.png; sourceTree = "<group>"; };
+		7E0A11C0F00D000000000009 /* converted.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = converted.png; sourceTree = "<group>"; };
+		7E0A11C0F00D000000000010 /* converted@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "converted@2x.png"; sourceTree = "<group>"; };
 		5A9EE44C0CB59CDC00F08CC5 /* wait.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = wait.png; sourceTree = "<group>"; };
 		5A9EE4720CB59EC100F08CC5 /* progress.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = progress.png; sourceTree = "<group>"; };
 		5AA2213310DE9CEF00D67435 /* Italian */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = Italian; path = it.lproj/Localizable.strings; sourceTree = "<group>"; };
@@ -733,7 +740,7 @@
 		5FD569DB21A059A000BC9F82 /* JobProxy.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = JobProxy.h; sourceTree = "<group>"; };
 		5FD569DC21A059A000BC9F82 /* JobProxy.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = JobProxy.m; sourceTree = "<group>"; };
 		8D1107310486CEB800E47090 /* Info.plist */ = {isa = PBXFileReference; explicitFileType = text.plist.xml; fileEncoding = 4; path = Info.plist; sourceTree = "<group>"; };
-		8D1107320486CEB800E47090 /* ImagoOptim PVT.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "ImagoOptim PVT.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		8D1107320486CEB800E47090 /* ImageOptim PVT.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "ImageOptim PVT.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		D047E4491E7C3CE70036F96B /* GuetzliWorker.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = GuetzliWorker.h; sourceTree = "<group>"; };
 		D047E4641E7C3D7C0036F96B /* GuetzliWorker.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = GuetzliWorker.m; sourceTree = "<group>"; };
 		D047E47C1E7D7DF00036F96B /* guetzli.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = guetzli.xcodeproj; path = ../guetzli/guetzli.xcodeproj; sourceTree = "<group>"; };
@@ -818,7 +825,7 @@
 			isa = PBXGroup;
 			children = (
 				5ABE154C1AE5072300861C6B /* BackendTests.xctest */,
-				8D1107320486CEB800E47090 /* ImagoOptim PVT.app */,
+				8D1107320486CEB800E47090 /* ImageOptim PVT.app */,
 				5A44976911303B01006EAA56 /* ImageOptim.tar.bz2 */,
 				5ABE15421AE5072300861C6B /* ImageOptimGPL.framework */,
 				5AC64EFE1AF3FDEE0032AA7F /* ImageOptimize.appex */,
@@ -886,6 +893,8 @@
 				5A0A24F217494254003264CC /* noopt@2x.png */,
 				5A9EE44B0CB59CDC00F08CC5 /* ok.png */,
 				5A0A24EF17492D39003264CC /* ok@2x.png */,
+				7E0A11C0F00D000000000009 /* converted.png */,
+				7E0A11C0F00D000000000010 /* converted@2x.png */,
 				5A45530D1024EB3000A69944 /* PrefsController.xib */,
 				5A9EE4720CB59EC100F08CC5 /* progress.png */,
 				5A0A24F417494254003264CC /* progress@2x.png */,
@@ -1110,6 +1119,8 @@
 				5A9E5B2A0CB961E000E05D28 /* JpegoptimWorker.m */,
 				7E0A11C0F00D000000000002 /* PngToJpegWorker.h */,
 				7E0A11C0F00D000000000003 /* PngToJpegWorker.m */,
+				7E0A11C0F00D000000000005 /* JpegMetadata.h */,
+				7E0A11C0F00D000000000006 /* JpegMetadata.m */,
 				5A6E04410EA40B6A00380DE7 /* JpegtranWorker.h */,
 				5A6E04420EA40B6A00380DE7 /* JpegtranWorker.m */,
 				5A5C29410CB04A0F00FAF446 /* OxiPngWorker.h */,
@@ -1290,7 +1301,7 @@
 			name = ImageOptim;
 			productInstallPath = "$(HOME)/Applications";
 			productName = ImageOptim;
-			productReference = 8D1107320486CEB800E47090 /* ImagoOptim PVT.app */;
+			productReference = 8D1107320486CEB800E47090 /* ImageOptim PVT.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -1627,6 +1638,8 @@
 				5A0A24F617494254003264CC /* noopt@2x.png in Resources */,
 				5A7D24E913E5BC3100815AAA /* ok.png in Resources */,
 				5A0A24F117492D39003264CC /* ok@2x.png in Resources */,
+				7E0A11C0F00D000000000007 /* converted.png in Resources */,
+				7E0A11C0F00D000000000008 /* converted@2x.png in Resources */,
 				5A7D24E213E5BC3100815AAA /* PrefsController.xib in Resources */,
 				5A7D24EA13E5BC3100815AAA /* progress.png in Resources */,
 				5A0A24F817494254003264CC /* progress@2x.png in Resources */,
@@ -1670,6 +1683,7 @@
 				5A34D09A1AEF75CE00A154E4 /* JobQueue.m in Sources */,
 				5ABE157C1AE5073E00861C6B /* JpegoptimWorker.m in Sources */,
 				7E0A11C0F00D000000000001 /* PngToJpegWorker.m in Sources */,
+				7E0A11C0F00D000000000004 /* JpegMetadata.m in Sources */,
 				5ABE157D1AE5073E00861C6B /* JpegtranWorker.m in Sources */,
 				5ABE16D21AE5AD9F00861C6B /* log.c in Sources */,
 				5ABE157E1AE5073E00861C6B /* OxiPngWorker.m in Sources */,
@@ -2170,7 +2184,7 @@
 				PRODUCT_BUNDLE_IDENTIFIER = io.github.phongvt6.ImagoOptimPVT.ImageOptimize;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = macosx;
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ImagoOptim PVT.app/Contents/MacOS/ImagoOptim PVT";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ImageOptim PVT.app/Contents/MacOS/ImageOptim PVT";
 			};
 			name = Debug;
 		};
@@ -2218,7 +2232,7 @@
 				PRODUCT_BUNDLE_IDENTIFIER = io.github.phongvt6.ImagoOptimPVT.ImageOptimize;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = macosx;
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ImagoOptim PVT.app/Contents/MacOS/ImagoOptim PVT";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ImageOptim PVT.app/Contents/MacOS/ImageOptim PVT";
 			};
 			name = Release;
 		};
@@ -2335,7 +2349,7 @@
 					"@executable_path/../Frameworks",
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = io.github.phongvt6.ImagoOptimPVT;
-				PRODUCT_NAME = "ImagoOptim PVT";
+				PRODUCT_NAME = "ImageOptim PVT";
 			};
 			name = Debug;
 		};
@@ -2360,7 +2374,7 @@
 					"@executable_path/../Frameworks",
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = io.github.phongvt6.ImagoOptimPVT;
-				PRODUCT_NAME = "ImagoOptim PVT";
+				PRODUCT_NAME = "ImageOptim PVT";
 			};
 			name = Release;
 		};

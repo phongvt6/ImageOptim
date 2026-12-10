@@ -31,7 +31,7 @@ NS_ASSUME_NONNULL_BEGIN
 @property (readonly, nonatomic) NSNumber *byteSizeOriginal;
 @property (readonly, nonatomic) NSNumber *byteSizeOptimized;
 @property (readonly, nonatomic) NSNumber *percentOptimized;
-/** Files added in one go make up a run; the status bar counts the latest run (see FilesController) */
+/** The status bar counts the files of the current run: all files of this session (see FilesController) */
 @property (atomic) NSUInteger run;
 
 @end

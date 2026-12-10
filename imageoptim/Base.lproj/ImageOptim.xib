@@ -13,7 +13,7 @@
         </customObject>
         <customObject id="-1" userLabel="First Responder" customClass="FirstResponder"/>
         <customObject id="-3" userLabel="Application" customClass="NSObject"/>
-        <window title="ImagoOptim PVT" allowsToolTipsWhenApplicationIsInactive="NO" autorecalculatesKeyViewLoop="NO" frameAutosaveName="MainWindow" animationBehavior="default" id="21">
+        <window title="ImageOptim PVT" allowsToolTipsWhenApplicationIsInactive="NO" autorecalculatesKeyViewLoop="NO" frameAutosaveName="MainWindow" animationBehavior="default" id="21">
             <windowStyleMask key="styleMask" titled="YES" closable="YES" miniaturizable="YES" resizable="YES"/>
             <windowPositionMask key="initialPositionMask" leftStrut="YES" rightStrut="YES" topStrut="YES" bottomStrut="YES"/>
             <rect key="contentRect" x="448" y="483" width="549" height="297"/>
@@ -345,10 +345,10 @@
         </window>
         <menu title="MainMenu" systemMenu="main" id="29">
             <items>
-                <menuItem title="ImagoOptim PVT" id="56">
-                    <menu key="submenu" title="ImagoOptim PVT" systemMenu="apple" id="57">
+                <menuItem title="ImageOptim PVT" id="56">
+                    <menu key="submenu" title="ImageOptim PVT" systemMenu="apple" id="57">
                         <items>
-                            <menuItem title="About ImagoOptim PVT" id="361">
+                            <menuItem title="About ImageOptim PVT" id="361">
                                 <modifierMask key="keyEquivalentModifierMask"/>
                                 <connections>
                                     <action selector="makeKeyAndOrderFront:" target="526" id="531"/>
@@ -377,7 +377,7 @@
                             <menuItem isSeparatorItem="YES" id="144">
                                 <modifierMask key="keyEquivalentModifierMask" command="YES"/>
                             </menuItem>
-                            <menuItem title="Hide ImagoOptim PVT" keyEquivalent="h" id="134">
+                            <menuItem title="Hide ImageOptim PVT" keyEquivalent="h" id="134">
                                 <connections>
                                     <action selector="hide:" target="-2" id="152"/>
                                 </connections>
@@ -396,7 +396,7 @@
                             <menuItem isSeparatorItem="YES" id="149">
                                 <modifierMask key="keyEquivalentModifierMask" command="YES"/>
                             </menuItem>
-                            <menuItem title="Quit ImagoOptim PVT" keyEquivalent="q" id="136">
+                            <menuItem title="Quit ImageOptim PVT" keyEquivalent="q" id="136">
                                 <connections>
                                     <action selector="terminate:" target="-2" id="139"/>
                                 </connections>
@@ -686,12 +686,12 @@ CA
                 <menuItem title="Help" id="504">
                     <menu key="submenu" title="Help" id="505">
                         <items>
-                            <menuItem title="ImagoOptim PVT Help" id="506">
+                            <menuItem title="ImageOptim PVT Help" id="506">
                                 <connections>
                                     <action selector="showHelp:" target="-1" id="507"/>
                                 </connections>
                             </menuItem>
-                            <menuItem title="What’s New in ImagoOptim PVT" id="pvT-cl-mnu">
+                            <menuItem title="What’s New in ImageOptim PVT" id="pvT-cl-mnu">
                                 <modifierMask key="keyEquivalentModifierMask"/>
                                 <connections>
                                     <action selector="showChangelog:" target="-1" id="pvT-cl-act"/>
@@ -746,7 +746,7 @@ CA
             </declaredKeys>
             <classReference key="objectClass" className="File"/>
         </arrayController>
-        <window title="About ImagoOptim PVT" allowsToolTipsWhenApplicationIsInactive="NO" autorecalculatesKeyViewLoop="NO" hidesOnDeactivate="YES" releasedWhenClosed="NO" visibleAtLaunch="NO" animationBehavior="default" id="526" customClass="NSPanel">
+        <window title="About ImageOptim PVT" allowsToolTipsWhenApplicationIsInactive="NO" autorecalculatesKeyViewLoop="NO" hidesOnDeactivate="YES" releasedWhenClosed="NO" visibleAtLaunch="NO" animationBehavior="default" id="526" customClass="NSPanel">
             <windowStyleMask key="styleMask" titled="YES" closable="YES" resizable="YES"/>
             <windowPositionMask key="initialPositionMask" leftStrut="YES" rightStrut="YES" topStrut="YES" bottomStrut="YES"/>
             <rect key="contentRect" x="185" y="471" width="312" height="475"/>

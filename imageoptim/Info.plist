@@ -156,7 +156,7 @@
 			<key>NSMenuItem</key>
 			<dict>
 				<key>default</key>
-				<string>ImagoOptim PVT</string>
+				<string>ImageOptim PVT</string>
 			</dict>
 			<key>NSMessage</key>
 			<string>handleServices</string>
@@ -181,7 +181,7 @@
 	<key>OSAScriptingDefinition</key>
 	<string>ImageOptimVerbs.sdef</string>
 	<key>PVTVersion</key>
-	<string>1.3</string>
+	<string>1.4</string>
 	<key>SUAllowsAutomaticUpdates</key>
 	<false/>
 	<key>SUEnableAutomaticChecks</key>

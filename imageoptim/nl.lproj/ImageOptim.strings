@@ -20,10 +20,10 @@
 "131.title" = "Voorzieningen";
 
 /* Menu Item "Hide ImageOptim" */
-"134.title" = "Verberg ImagoOptim PVT";
+"134.title" = "Verberg ImageOptim PVT";
 
 /* Menu Item "Quit ImageOptim" */
-"136.title" = "Stop ImagoOptim PVT";
+"136.title" = "Stop ImageOptim PVT";
 
 /* Menu Item "Hide Others" */
 "145.title" = "Verberg andere";
@@ -44,7 +44,7 @@
 "243.headerCell.title" = "Geoptimaliseerd";
 
 /* Menu Item "About ImageOptim" */
-"361.title" = "Over ImagoOptim PVT";
+"361.title" = "Over ImageOptim PVT";
 
 /* Menu Item "Preferences…" */
 "363.title" = "Voorkeuren…";
@@ -95,7 +95,7 @@
 "498.title" = "Sluit venster";
 
 /* Window Title "About ImageOptim" */
-"526.title" = "Over ImagoOptim PVT";
+"526.title" = "Over ImageOptim PVT";
 
 /* Menu Item "Optimize Again" */
 "593.title" = "Opnieuw optimaliseren";

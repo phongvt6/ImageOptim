@@ -20,10 +20,10 @@
 "131.title" = "Tarnybos";
 
 /* Menu Item "Hide ImageOptim" */
-"134.title" = "Slėpti ImagoOptim PVT";
+"134.title" = "Slėpti ImageOptim PVT";
 
 /* Menu Item "Quit ImageOptim" */
-"136.title" = "Išeiti iš ImagoOptim PVT";
+"136.title" = "Išeiti iš ImageOptim PVT";
 
 /* Menu Item "Hide Others" */
 "145.title" = "Slėpti kitus";
@@ -50,7 +50,7 @@
 "243.headerCell.title" = "Sąntaupos";
 
 /* Menu Item "About ImageOptim" */
-"361.title" = "Apie ImagoOptim PVT";
+"361.title" = "Apie ImageOptim PVT";
 
 /* Menu Item "Preferences…" */
 "363.title" = "Nustatymai...";
@@ -110,10 +110,10 @@
 "505.title" = "Pagalba";
 
 /* Menu Item "ImageOptim Help" */
-"506.title" = "ImagoOptim PVT Pagalba";
+"506.title" = "ImageOptim PVT Pagalba";
 
 /* Window Title "About ImageOptim" */
-"526.title" = "Apie ImagoOptim PVT";
+"526.title" = "Apie ImageOptim PVT";
 
 /* Menu Item "Optimize Again" */
 "593.title" = "Optimizuoti vėl";

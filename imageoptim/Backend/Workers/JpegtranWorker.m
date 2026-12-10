@@ -7,6 +7,7 @@
 #import "JpegtranWorker.h"
 #import "../Job.h"
 #import "../TempFile.h"
+#import "JpegMetadata.h"
 
 @implementation JpegtranWorker
 
@@ -22,6 +23,8 @@
 }
 
 - (BOOL)optimizeFile:(File *)file toTempPath:(NSURL *)temp {
+    JpegMetadata *keep = strip ? [JpegMetadata essentialMetadataOfFile:file.path] : nil;
+
     // eh, handling of paths starting with "-" is unsafe here. Hopefully all paths from dropped files will be absolute...
     NSMutableArray *args = [NSMutableArray arrayWithObject:file.path];
 
@@ -56,6 +59,10 @@
     [commandHandle closeFile];
 
     if (!ok) return NO;
+
+    if (keep && ![keep restoreInFile:temp]) {
+        return NO;
+    }
 
     return [job setFileOptimized:[file tempCopyOfPath:temp] toolName:@"MozJPEG"];
 }

@@ -17,10 +17,10 @@
 "131.title" = "Služby";
 
 /* Menu Item "Hide ImageOptim" */
-"134.title" = "Skryť ImagoOptim PVT";
+"134.title" = "Skryť ImageOptim PVT";
 
 /* Menu Item "Quit ImageOptim" */
-"136.title" = "Ukončiť ImagoOptim PVT";
+"136.title" = "Ukončiť ImageOptim PVT";
 
 /* Menu Item "Hide Others" */
 "145.title" = "Skryť ostatné";
@@ -53,7 +53,7 @@
 "294.ibExternalAccessibilityDescription" = "Stav";
 
 /* Menu Item "About ImageOptim" */
-"361.title" = "O ImagoOptim PVT";
+"361.title" = "O ImageOptim PVT";
 
 /* Menu Item "Preferences…" */
 "363.title" = "Nastavenia...";
@@ -116,10 +116,10 @@
 "504.title" = "Pomocník";
 
 /* Menu Item "ImageOptim Help" */
-"506.title" = "Nápoveda k ImagoOptim PVT";
+"506.title" = "Nápoveda k ImageOptim PVT";
 
 /* Window Title "About ImageOptim" */
-"526.title" = "O programe ImagoOptim PVT";
+"526.title" = "O programe ImageOptim PVT";
 
 /* Menu Item "Optimize Again" */
 "593.title" = "Optimalizovať znova";

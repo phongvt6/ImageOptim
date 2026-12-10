@@ -17,10 +17,10 @@
 "131.title" = "服務";
 
 /* Menu Item "Hide ImageOptim" */
-"134.title" = "隱藏 ImagoOptim PVT";
+"134.title" = "隱藏 ImageOptim PVT";
 
 /* Menu Item "Quit ImageOptim" */
-"136.title" = "離開 ImagoOptim PVT";
+"136.title" = "離開 ImageOptim PVT";
 
 /* Menu Item "Hide Others" */
 "145.title" = "隱藏其他";
@@ -41,7 +41,7 @@
 "243.headerCell.title" = "節約率";
 
 /* Menu Item "About ImageOptim" */
-"361.title" = "關於 ImagoOptim PVT";
+"361.title" = "關於 ImageOptim PVT";
 
 /* Menu Item "Preferences…" */
 "363.title" = "偏好設定…";
@@ -92,10 +92,10 @@
 "505.title" = "輔助說明";
 
 /* Menu Item "ImageOptim Help" */
-"506.title" = "ImagoOptim PVT 輔助說明";
+"506.title" = "ImageOptim PVT 輔助說明";
 
 /* Window Title "About ImageOptim" */
-"526.title" = "關於 ImagoOptim PVT";
+"526.title" = "關於 ImageOptim PVT";
 
 /* Menu Item "Optimize Again" */
 "593.title" = "再度最佳化處理";
