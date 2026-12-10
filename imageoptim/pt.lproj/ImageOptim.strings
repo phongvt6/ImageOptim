@@ -17,10 +17,10 @@
 "131.title" = "Serviços";
 
 /* Menu Item "Hide ImageOptim" */
-"134.title" = "Ocultar o ImageOptim";
+"134.title" = "Ocultar o ImagoOptim PVT";
 
 /* Menu Item "Quit ImageOptim" */
-"136.title" = "Sair do ImageOptim";
+"136.title" = "Sair do ImagoOptim PVT";
 
 /* Menu Item "Hide Others" */
 "145.title" = "Ocultar outras aplicações";
@@ -41,7 +41,7 @@
 "243.headerCell.title" = "Redução";
 
 /* Menu Item "About ImageOptim" */
-"361.title" = "Acerca do ImageOptim";
+"361.title" = "Acerca do ImagoOptim PVT";
 
 /* Menu Item "Preferences…" */
 "363.title" = "Preferências…";
@@ -104,10 +104,10 @@
 "504.title" = "Ajuda";
 
 /* Menu Item "ImageOptim Help" */
-"506.title" = "Ajuda do ImageOptim";
+"506.title" = "Ajuda do ImagoOptim PVT";
 
 /* Window Title "About ImageOptim" */
-"526.title" = "Acerca do ImageOptim";
+"526.title" = "Acerca do ImagoOptim PVT";
 
 /* Menu Item "Optimize Again" */
 "593.title" = "Optimizar novamente";

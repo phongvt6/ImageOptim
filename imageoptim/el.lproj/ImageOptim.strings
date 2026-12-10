@@ -56,7 +56,7 @@
 "294.ibExternalAccessibilityDescription" = "Κατάσταση";
 
 /* Menu Item "About ImageOptim" */
-"361.title" = "Περί ImageOptim";
+"361.title" = "Περί ImagoOptim PVT";
 
 /* Menu Item "Preferences…" */
 "363.title" = "Προτιμήσεις...";
@@ -116,10 +116,10 @@
 "505.title" = "Βοήθεια";
 
 /* Menu Item "ImageOptim Help" */
-"506.title" = "Βοήθεια ImageOptim";
+"506.title" = "Βοήθεια ImagoOptim PVT";
 
 /* Window Title "About ImageOptim" */
-"526.title" = "Περί ImageOptim";
+"526.title" = "Περί ImagoOptim PVT";
 
 /* Menu Item "Optimize Again" */
 "593.title" = "Βελτιστοποίηση ξανά";

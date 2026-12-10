@@ -156,7 +156,7 @@
 			<key>NSMenuItem</key>
 			<dict>
 				<key>default</key>
-				<string>ImageOptimize</string>
+				<string>ImagoOptim PVT</string>
 			</dict>
 			<key>NSMessage</key>
 			<string>handleServices</string>
@@ -181,11 +181,9 @@
 	<key>OSAScriptingDefinition</key>
 	<string>ImageOptimVerbs.sdef</string>
 	<key>SUAllowsAutomaticUpdates</key>
-	<true/>
+	<false/>
 	<key>SUEnableAutomaticChecks</key>
-	<true/>
-	<key>SUFeedURL</key>
-	<string>https://imageoptim.com/appcast.xml</string>
+	<false/>
 	<key>SUPublicDSAKeyFile</key>
 	<string>dsa_pub.pem</string>
 	<key>SUPublicEDKey</key>

@@ -17,10 +17,10 @@
 "131.title" = "Servicios";
 
 /* Menu Item "Hide ImageOptim" */
-"134.title" = "Ocultar ImageOptim";
+"134.title" = "Ocultar ImagoOptim PVT";
 
 /* Menu Item "Quit ImageOptim" */
-"136.title" = "Salir de ImageOptim";
+"136.title" = "Salir de ImagoOptim PVT";
 
 /* Menu Item "Hide Others" */
 "145.title" = "Ocultar Others";
@@ -50,7 +50,7 @@
 "294.ibExternalAccessibilityDescription" = "Estado";
 
 /* Menu Item "About ImageOptim" */
-"361.title" = "Acerca de ImageOptim";
+"361.title" = "Acerca de ImagoOptim PVT";
 
 /* Menu Item "Preferences…" */
 "363.title" = "Preferencias…";
@@ -110,10 +110,10 @@
 "504.title" = "Ayuda";
 
 /* Menu Item "ImageOptim Help" */
-"506.title" = "Ayuda ImageOptim";
+"506.title" = "Ayuda ImagoOptim PVT";
 
 /* Window Title "About ImageOptim" */
-"526.title" = "Acerca de ImageOptim";
+"526.title" = "Acerca de ImagoOptim PVT";
 
 /* Menu Item "Optimize Again" */
 "593.title" = "Optimizar de nuevo";

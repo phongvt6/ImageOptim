@@ -1,3 +1,11 @@
+# ImagoOptim PVT
+
+**ImagoOptim PVT** là bản chỉnh sửa của [ImageOptim](https://github.com/ImageOptim/ImageOptim) do Phong Vt thực hiện. So với bản gốc: chạy nhanh hơn nhiều với lô ảnh lớn (mặc định mức Normal), dùng các công cụ nén mới hơn, có tên và mã định danh riêng để không lẫn với app gốc, và không tự cập nhật từ máy chủ của app gốc. Code mới nằm ở nhánh `chay-song-song`.
+
+*ImagoOptim PVT is a modified version of ImageOptim by Phong Vt. It is not made or supported by the original author.*
+
+---
+
 # ImageOptim
 
 [ImageOptim](https://imageoptim.com) is a GUI for lossless image optimization tools: Zopfli, PNGOUT, [OxiPNG](https://lib.rs/crates/oxipng), AdvPNG, PNGCrush, [JPEGOptim](https://github.com/tjko/jpegoptim), Jpegtran, [Guetzli](https://github.com/google/guetzli), [Gifsicle](https://kornel.ski/lossygif), [SVGO](https://github.com/svg/svgo), [svgcleaner](https://github.com/RazrFalcon/svgcleaner) and [MozJPEG](https://github.com/mozilla/mozjpeg).

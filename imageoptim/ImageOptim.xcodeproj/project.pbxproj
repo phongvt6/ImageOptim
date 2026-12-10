@@ -728,7 +728,7 @@
 		5FD569DB21A059A000BC9F82 /* JobProxy.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = JobProxy.h; sourceTree = "<group>"; };
 		5FD569DC21A059A000BC9F82 /* JobProxy.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = JobProxy.m; sourceTree = "<group>"; };
 		8D1107310486CEB800E47090 /* Info.plist */ = {isa = PBXFileReference; explicitFileType = text.plist.xml; fileEncoding = 4; path = Info.plist; sourceTree = "<group>"; };
-		8D1107320486CEB800E47090 /* ImageOptim.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ImageOptim.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		8D1107320486CEB800E47090 /* ImagoOptim PVT.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "ImagoOptim PVT.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		D047E4491E7C3CE70036F96B /* GuetzliWorker.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = GuetzliWorker.h; sourceTree = "<group>"; };
 		D047E4641E7C3D7C0036F96B /* GuetzliWorker.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = GuetzliWorker.m; sourceTree = "<group>"; };
 		D047E47C1E7D7DF00036F96B /* guetzli.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = guetzli.xcodeproj; path = ../guetzli/guetzli.xcodeproj; sourceTree = "<group>"; };
@@ -813,7 +813,7 @@
 			isa = PBXGroup;
 			children = (
 				5ABE154C1AE5072300861C6B /* BackendTests.xctest */,
-				8D1107320486CEB800E47090 /* ImageOptim.app */,
+				8D1107320486CEB800E47090 /* ImagoOptim PVT.app */,
 				5A44976911303B01006EAA56 /* ImageOptim.tar.bz2 */,
 				5ABE15421AE5072300861C6B /* ImageOptimGPL.framework */,
 				5AC64EFE1AF3FDEE0032AA7F /* ImageOptimize.appex */,
@@ -1282,7 +1282,7 @@
 			name = ImageOptim;
 			productInstallPath = "$(HOME)/Applications";
 			productName = ImageOptim;
-			productReference = 8D1107320486CEB800E47090 /* ImageOptim.app */;
+			productReference = 8D1107320486CEB800E47090 /* ImagoOptim PVT.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -2062,7 +2062,7 @@
 					"@loader_path/Frameworks",
 				);
 				MTL_ENABLE_DEBUG_INFO = YES;
-				PRODUCT_BUNDLE_IDENTIFIER = net.pornel.ImageOptim.Backend;
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.phongvt6.ImagoOptimPVT.Backend;
 				PRODUCT_NAME = ImageOptimGPL;
 				SKIP_INSTALL = YES;
 				VERSIONING_SYSTEM = "apple-generic";
@@ -2105,7 +2105,7 @@
 					"@loader_path/Frameworks",
 				);
 				MTL_ENABLE_DEBUG_INFO = NO;
-				PRODUCT_BUNDLE_IDENTIFIER = net.pornel.ImageOptim.Backend;
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.phongvt6.ImagoOptimPVT.Backend;
 				PRODUCT_NAME = ImageOptimGPL;
 				SKIP_INSTALL = YES;
 				VERSION_INFO_PREFIX = "";
@@ -2157,10 +2157,10 @@
 					"@loader_path/../Frameworks",
 				);
 				MTL_ENABLE_DEBUG_INFO = YES;
-				PRODUCT_BUNDLE_IDENTIFIER = net.pornel.ImageOptimizeExtension;
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.phongvt6.ImagoOptimPVT.ImageOptimize;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = macosx;
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ImageOptim.app/Contents/MacOS/ImageOptim";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ImagoOptim PVT.app/Contents/MacOS/ImagoOptim PVT";
 			};
 			name = Debug;
 		};
@@ -2205,10 +2205,10 @@
 					"@loader_path/../Frameworks",
 				);
 				MTL_ENABLE_DEBUG_INFO = NO;
-				PRODUCT_BUNDLE_IDENTIFIER = net.pornel.ImageOptimizeExtension;
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.phongvt6.ImagoOptimPVT.ImageOptimize;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = macosx;
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ImageOptim.app/Contents/MacOS/ImageOptim";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ImagoOptim PVT.app/Contents/MacOS/ImagoOptim PVT";
 			};
 			name = Release;
 		};
@@ -2253,7 +2253,7 @@
 					"@executable_path/../../../../Frameworks",
 				);
 				MTL_ENABLE_DEBUG_INFO = YES;
-				PRODUCT_BUNDLE_IDENTIFIER = net.pornel.ImageOptimizeExtension;
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.phongvt6.ImagoOptimPVT.ImageOptimize;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE = "";
 				SKIP_INSTALL = YES;
@@ -2297,7 +2297,7 @@
 					"@executable_path/../../../../Frameworks",
 				);
 				MTL_ENABLE_DEBUG_INFO = NO;
-				PRODUCT_BUNDLE_IDENTIFIER = net.pornel.ImageOptimizeExtension;
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.phongvt6.ImagoOptimPVT.ImageOptimize;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE = "";
 				SKIP_INSTALL = YES;
@@ -2324,8 +2324,8 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = net.pornel.ImageOptim;
-				PRODUCT_NAME = ImageOptim;
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.phongvt6.ImagoOptimPVT;
+				PRODUCT_NAME = "ImagoOptim PVT";
 			};
 			name = Debug;
 		};
@@ -2349,8 +2349,8 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = net.pornel.ImageOptim;
-				PRODUCT_NAME = ImageOptim;
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.phongvt6.ImagoOptimPVT;
+				PRODUCT_NAME = "ImagoOptim PVT";
 			};
 			name = Release;
 		};

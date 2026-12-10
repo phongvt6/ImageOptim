@@ -11,10 +11,10 @@
 "24.title" = "Fenêtre";
 
 /* Menu Item "Hide ImageOptim" */
-"134.title" = "Masquer ImageOptim";
+"134.title" = "Masquer ImagoOptim PVT";
 
 /* Menu Item "Quit ImageOptim" */
-"136.title" = "Quitter ImageOptim";
+"136.title" = "Quitter ImagoOptim PVT";
 
 /* Menu Item "Hide Others" */
 "145.title" = "Masquer les autres";
@@ -38,7 +38,7 @@
 "243.headerCell.title" = "Gain";
 
 /* Menu Item "About ImageOptim" */
-"361.title" = "À propos d'ImageOptim";
+"361.title" = "À propos d'ImagoOptim PVT";
 
 /* Menu Item "Preferences…" */
 "363.title" = "Préférences…";
@@ -98,10 +98,10 @@
 "504.title" = "Aide";
 
 /* Menu Item "ImageOptim Help" */
-"506.title" = "Aide ImageOptim";
+"506.title" = "Aide ImagoOptim PVT";
 
 /* Window Title "About ImageOptim" */
-"526.title" = "À propos d'ImageOptim";
+"526.title" = "À propos d'ImagoOptim PVT";
 
 /* Menu Item "Optimize Again" */
 "593.title" = "Optimiser à nouveau";

@@ -17,10 +17,10 @@
 "131.title" = "Servicii";
 
 /* Menu Item "Hide ImageOptim" */
-"134.title" = "Ascunde ImageOptim";
+"134.title" = "Ascunde ImagoOptim PVT";
 
 /* Menu Item "Quit ImageOptim" */
-"136.title" = "Închidere ImageOptim";
+"136.title" = "Închidere ImagoOptim PVT";
 
 /* Menu Item "Hide Others" */
 "145.title" = "Ascunde celelalte";
@@ -50,7 +50,7 @@
 "294.ibExternalAccessibilityDescription" = "Stare";
 
 /* Menu Item "About ImageOptim" */
-"361.title" = "Despre ImageOptim";
+"361.title" = "Despre ImagoOptim PVT";
 
 /* Menu Item "Preferences…" */
 "363.title" = "Preferinţe...";
@@ -113,10 +113,10 @@
 "504.title" = "Ajutor";
 
 /* Menu Item "ImageOptim Help" */
-"506.title" = "Ajutor ImageOptim";
+"506.title" = "Ajutor ImagoOptim PVT";
 
 /* Window Title "About ImageOptim" */
-"526.title" = "Despre ImageOptim";
+"526.title" = "Despre ImagoOptim PVT";
 
 /* Menu Item "Optimize Again" */
 "593.title" = "Optimizează din nou";

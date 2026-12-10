@@ -20,10 +20,10 @@
 "131.title" = "Tjänster";
 
 /* Menu Item "Hide ImageOptim" */
-"134.title" = "Göm ImageOptim";
+"134.title" = "Göm ImagoOptim PVT";
 
 /* Menu Item "Quit ImageOptim" */
-"136.title" = "Stäng ImageOptim";
+"136.title" = "Stäng ImagoOptim PVT";
 
 /* Menu Item "Hide Others" */
 "145.title" = "Göm övriga";
@@ -50,7 +50,7 @@
 "243.headerCell.title" = "Du har sparat";
 
 /* Menu Item "About ImageOptim" */
-"361.title" = "Om ImageOptim";
+"361.title" = "Om ImagoOptim PVT";
 
 /* Menu Item "Preferences…" */
 "363.title" = "Inställningar…";
@@ -113,10 +113,10 @@
 "505.title" = "Hjälp";
 
 /* Menu Item "ImageOptim Help" */
-"506.title" = "ImageOptim Hjälp";
+"506.title" = "ImagoOptim PVT Hjälp";
 
 /* Window Title "About ImageOptim" */
-"526.title" = "Om ImageOptim";
+"526.title" = "Om ImagoOptim PVT";
 
 /* Menu Item "Optimize Again" */
 "593.title" = "Optimera igen";

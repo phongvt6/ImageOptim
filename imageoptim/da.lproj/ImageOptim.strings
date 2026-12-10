@@ -17,10 +17,10 @@
 "131.title" = "Tjenester";
 
 /* Menu Item "Hide ImageOptim" */
-"134.title" = "Skjul ImageOptim";
+"134.title" = "Skjul ImagoOptim PVT";
 
 /* Menu Item "Quit ImageOptim" */
-"136.title" = "Luk ImageOptim";
+"136.title" = "Luk ImagoOptim PVT";
 
 /* Menu Item "Hide Others" */
 "145.title" = "Skjul andre";
@@ -47,7 +47,7 @@
 "243.headerCell.title" = "Reducering";
 
 /* Menu Item "About ImageOptim" */
-"361.title" = "Om ImageOptim";
+"361.title" = "Om ImagoOptim PVT";
 
 /* Menu Item "Preferences…" */
 "363.title" = "Indstillinger…";
@@ -110,10 +110,10 @@
 "505.title" = "Hjælp";
 
 /* Menu Item "ImageOptim Help" */
-"506.title" = "ImageOptim hjælp";
+"506.title" = "ImagoOptim PVT hjælp";
 
 /* Window Title "About ImageOptim" */
-"526.title" = "Om ImageOptim";
+"526.title" = "Om ImagoOptim PVT";
 
 /* Menu Item "Optimize Again" */
 "593.title" = "Optimer igen";

@@ -17,10 +17,10 @@
 "131.title" = "服务";
 
 /* Menu Item "Hide ImageOptim" */
-"134.title" = "隐藏 ImageOptim";
+"134.title" = "隐藏 ImagoOptim PVT";
 
 /* Menu Item "Quit ImageOptim" */
-"136.title" = "退出 ImageOptim";
+"136.title" = "退出 ImagoOptim PVT";
 
 /* Menu Item "Hide Others" */
 "145.title" = "隐藏其他";
@@ -53,7 +53,7 @@
 "294.ibExternalAccessibilityDescription" = "状态";
 
 /* Menu Item "About ImageOptim" */
-"361.title" = "关于 ImageOptim";
+"361.title" = "关于 ImagoOptim PVT";
 
 /* Menu Item "Preferences…" */
 "363.title" = "首选项...";
@@ -116,10 +116,10 @@
 "504.title" = "帮助";
 
 /* Menu Item "ImageOptim Help" */
-"506.title" = "ImageOptim 帮助";
+"506.title" = "ImagoOptim PVT 帮助";
 
 /* Window Title "About ImageOptim" */
-"526.title" = "关于 ImageOptim";
+"526.title" = "关于 ImagoOptim PVT";
 
 /* Menu Item "Optimize Again" */
 "593.title" = "再次优化";
