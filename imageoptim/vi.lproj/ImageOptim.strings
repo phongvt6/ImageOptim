@@ -196,3 +196,6 @@
 /* Menu Item "Show Columns" */
 "809.title" = "Hiển thị các cột thông tin";
 
+
+/* Menu Item "What’s New in ImagoOptim PVT" */
+"pvT-cl-mnu.title" = "Có gì mới trong ImagoOptim PVT";

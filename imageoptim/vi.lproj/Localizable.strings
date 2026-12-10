@@ -44,3 +44,6 @@
 /* tooltip */
 "Waiting to be optimized" = "Đang đợi để bắt đầu các phần tùy chỉnh khác";
 
+
+/* title of the window that shows CHANGELOG.md */
+"What’s New" = "Có gì mới";

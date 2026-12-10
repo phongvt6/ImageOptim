@@ -21,6 +21,8 @@ extern NSDictionary *statusImages;
 
     dispatch_source_t statusBarUpdateQueue;
     IBOutlet NSNumberFormatter *savingsFormatter;
+
+    NSWindow *changelogWindow;
 }
 
 - (IBAction)showPrefs:(id)sender;
@@ -34,6 +36,7 @@ extern NSDictionary *statusImages;
 - (IBAction)openHomepage:(id)sender;
 - (IBAction)viewSource:(id)sender;
 - (IBAction)openDonationPage:(id)sender;
+- (IBAction)showChangelog:(id)sender;
 - (IBAction)browseForFiles:(id)sender;
 
 @property (readonly) int numberOfCPUs;

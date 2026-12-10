@@ -1,6 +1,6 @@
 # ImagoOptim PVT
 
-**ImagoOptim PVT** là bản chỉnh sửa của [ImageOptim](https://github.com/ImageOptim/ImageOptim) do Phong Vt thực hiện. So với bản gốc: chạy nhanh hơn nhiều với lô ảnh lớn (mặc định mức Normal), dùng các công cụ nén mới hơn, có tên và mã định danh riêng để không lẫn với app gốc, và không tự cập nhật từ máy chủ của app gốc. Code mới nằm ở nhánh `chay-song-song`.
+**ImagoOptim PVT** là bản chỉnh sửa của [ImageOptim](https://github.com/ImageOptim/ImageOptim) do Phong Vt thực hiện. So với bản gốc: chạy nhanh hơn nhiều với lô ảnh lớn (mặc định mức Normal), dùng các công cụ nén mới hơn, có tên và mã định danh riêng để không lẫn với app gốc, và không tự cập nhật từ máy chủ của app gốc. Code mới nằm ở nhánh `chay-song-song`. Chi tiết từng thay đổi: [CHANGELOG.md](CHANGELOG.md), trong app thì xem ở menu Help → What’s New.
 
 *ImagoOptim PVT is a modified version of ImageOptim by Phong Vt. It is not made or supported by the original author.*
 

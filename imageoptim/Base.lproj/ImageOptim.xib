@@ -670,6 +670,12 @@ CA
                                     <action selector="showHelp:" target="-1" id="507"/>
                                 </connections>
                             </menuItem>
+                            <menuItem title="What’s New in ImagoOptim PVT" id="pvT-cl-mnu">
+                                <modifierMask key="keyEquivalentModifierMask"/>
+                                <connections>
+                                    <action selector="showChangelog:" target="-1" id="pvT-cl-act"/>
+                                </connections>
+                            </menuItem>
                             <menuItem title="ImageOptim Website" id="733">
                                 <modifierMask key="keyEquivalentModifierMask"/>
                                 <connections>

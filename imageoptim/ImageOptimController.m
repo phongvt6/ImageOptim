@@ -377,6 +377,149 @@ static void appendFormatNameIfLossyEnabled(NSUserDefaults *defs, NSString *name,
     [[NSWorkspace sharedWorkspace] openURL:[NSURL URLWithString:stringURL]];
 }
 
+#pragma mark - What's New (CHANGELOG.md)
+
+// HTML for one line of CHANGELOG.md text: **bold**, `code` and [text](url).
+static NSString *ChangelogInlineHTML(NSString *text) {
+    NSString *s = [[[text stringByReplacingOccurrencesOfString:@"&" withString:@"&amp;"]
+                    stringByReplacingOccurrencesOfString:@"<" withString:@"&lt;"]
+                   stringByReplacingOccurrencesOfString:@">" withString:@"&gt;"];
+    static NSArray<NSArray<NSString *> *> *rules;
+    static dispatch_once_t once;
+    dispatch_once(&once, ^{
+        rules = @[
+            @[@"`([^`]+)`", @"<code>$1</code>"],
+            @[@"\\*\\*(.+?)\\*\\*", @"<b>$1</b>"],
+            @[@"\\[([^\\]]+)\\]\\(([^)\\s\"]+)\\)", @"<a href=\"$2\">$1</a>"],
+        ];
+    });
+    for (NSArray<NSString *> *rule in rules) {
+        NSRegularExpression *re = [NSRegularExpression regularExpressionWithPattern:rule[0] options:0 error:nil];
+        s = [re stringByReplacingMatchesInString:s options:0 range:NSMakeRange(0, s.length) withTemplate:rule[1]];
+    }
+    return s;
+}
+
+// CHANGELOG.md uses only a small part of Markdown: # headings, "- " lists
+// (wrapped lines indented), paragraphs and <!-- comments -->. Turn that into HTML.
+static NSString *ChangelogHTML(NSString *markdown) {
+    NSMutableString *html = [NSMutableString string];
+    NSMutableString *paragraph = [NSMutableString string];
+    NSMutableString *item = [NSMutableString string];
+    __block BOOL inList = NO;
+    BOOL inComment = NO;
+
+    void (^flushParagraph)(void) = ^{
+        if (paragraph.length) {
+            [html appendFormat:@"<p>%@</p>\n", ChangelogInlineHTML(paragraph)];
+            [paragraph setString:@""];
+        }
+    };
+    void (^flushItem)(void) = ^{
+        if (item.length) {
+            [html appendFormat:@"<li>%@</li>\n", ChangelogInlineHTML(item)];
+            [item setString:@""];
+        }
+    };
+    void (^closeList)(void) = ^{
+        flushItem();
+        if (inList) {
+            [html appendString:@"</ul>\n"];
+            inList = NO;
+        }
+    };
+
+    for (NSString *rawLine in [markdown componentsSeparatedByCharactersInSet:NSCharacterSet.newlineCharacterSet]) {
+        NSString *line = [rawLine stringByTrimmingCharactersInSet:NSCharacterSet.whitespaceCharacterSet];
+        if (inComment) {
+            inComment = ![line containsString:@"-->"];
+            continue;
+        }
+        if ([line hasPrefix:@"<!--"]) {
+            inComment = ![line containsString:@"-->"];
+            continue;
+        }
+        if (!line.length) {
+            flushParagraph();
+            flushItem();
+            continue;
+        }
+        NSUInteger level = 0;
+        while (level < line.length && level < 4 && [line characterAtIndex:level] == '#') level++;
+        if (level >= 1 && level <= 3 && line.length > level + 1 && [line characterAtIndex:level] == ' ') {
+            flushParagraph();
+            closeList();
+            [html appendFormat:@"<h%lu>%@</h%lu>\n", (unsigned long)level,
+                ChangelogInlineHTML([line substringFromIndex:level + 1]), (unsigned long)level];
+            continue;
+        }
+        if ([line hasPrefix:@"- "] || [line hasPrefix:@"* "]) {
+            flushParagraph();
+            flushItem();
+            if (!inList) {
+                [html appendString:@"<ul>\n"];
+                inList = YES;
+            }
+            [item setString:[line substringFromIndex:2]];
+            continue;
+        }
+        if (item.length && [rawLine hasPrefix:@" "]) { // wrapped line of a list item
+            [item appendFormat:@" %@", line];
+            continue;
+        }
+        closeList();
+        if (paragraph.length) [paragraph appendString:@" "];
+        [paragraph appendString:line];
+    }
+    flushParagraph();
+    closeList();
+    return html;
+}
+
+- (IBAction)showChangelog:(id)sender {
+    if (!changelogWindow) {
+        NSString *path = [[NSBundle mainBundle] pathForResource:@"CHANGELOG" ofType:@"md"];
+        NSString *markdown = path ? [NSString stringWithContentsOfFile:path encoding:NSUTF8StringEncoding error:nil] : nil;
+        if (!markdown) {
+            NSBeep();
+            return;
+        }
+        NSString *page = [NSString stringWithFormat:@"<!DOCTYPE html><meta charset=utf-8><style>"
+            "body {font: 13px/1.45 -apple-system, 'Helvetica Neue', sans-serif; margin: 0}"
+            "h1 {font-size: 20px; margin: 0 0 6px} h2 {font-size: 16px; margin: 20px 0 4px} h3 {font-size: 13px; margin: 14px 0 2px}"
+            "p {margin: 0 0 8px} ul {margin: 0 0 8px; padding-left: 18px} li {margin: 0 0 4px}"
+            "code {font: 12px Menlo, monospace}"
+            "</style>%@", ChangelogHTML(markdown)];
+        NSAttributedString *text = [[NSAttributedString alloc] initWithHTML:[page dataUsingEncoding:NSUTF8StringEncoding]
+                                                         documentAttributes:nil];
+        if (!text) {
+            NSBeep();
+            return;
+        }
+
+        NSScrollView *scrollView = [NSTextView scrollableTextView];
+        NSTextView *textView = scrollView.documentView;
+        textView.editable = NO;
+        textView.textContainerInset = NSMakeSize(18, 16);
+        [textView.textStorage setAttributedString:text];
+        textView.textColor = NSColor.labelColor; // readable in both light and dark mode
+
+        NSWindow *window = [[NSWindow alloc] initWithContentRect:NSMakeRect(0, 0, 620, 640)
+                                                       styleMask:NSWindowStyleMaskTitled | NSWindowStyleMaskClosable |
+                                                                 NSWindowStyleMaskMiniaturizable | NSWindowStyleMaskResizable
+                                                         backing:NSBackingStoreBuffered
+                                                           defer:YES];
+        window.title = NSLocalizedString(@"What’s New", @"title of the window that shows CHANGELOG.md");
+        window.releasedWhenClosed = NO;
+        window.minSize = NSMakeSize(360, 300);
+        window.contentView = scrollView;
+        [window center];
+        [window setFrameAutosaveName:@"Changelog"];
+        changelogWindow = window;
+    }
+    [changelogWindow makeKeyAndOrderFront:sender];
+}
+
 - (IBAction)browseForFiles:(id)sender {
     NSOpenPanel *oPanel = [NSOpenPanel openPanel];
 
@@ -405,7 +548,10 @@ static void appendFormatNameIfLossyEnabled(NSUserDefaults *defs, NSString *name,
 }
 
 - (NSString *)version {
-    return [[NSBundle mainBundle] infoDictionary][@"CFBundleShortVersionString"];
+    NSDictionary *info = [[NSBundle mainBundle] infoDictionary];
+    NSString *version = info[@"CFBundleShortVersionString"];
+    NSString *pvtVersion = info[@"PVTVersion"]; // this fork's own version, see CHANGELOG.md
+    return pvtVersion ? [NSString stringWithFormat:@"%@ · PVT %@", version, pvtVersion] : version;
 }
 
 // Quick Look panel support
