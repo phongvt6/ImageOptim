@@ -75,6 +75,10 @@
     return @(cpuQueue.operationCount + dirWorkerQueue.operationCount + fileIOQueue.operationCount);
 }
 
+- (BOOL)isScanningFolders {
+    return dirWorkerQueue.operationCount > 0;
+}
+
 - (void)cleanup {
     [dirWorkerQueue cancelAllOperations];
     [fileIOQueue cancelAllOperations];

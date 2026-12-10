@@ -9,6 +9,13 @@
 @class File, ResultsDb, JobProxy;
 extern NSString *const kJobQueueFinished;
 
+/** Totals for the status bar */
+typedef struct {
+    NSUInteger files, finishedFiles, optimizedFiles;
+    long long bytesOriginal, bytesOptimized;
+    double savedFractionSum, maxSavedFraction;
+} IOFileStats;
+
 @interface FilesController : NSArrayController<NSTableViewDelegate, NSTableViewDataSource>
 
 - (void)configureWithTableView:(NSTableView *)a;
@@ -38,6 +45,10 @@ extern NSString *const kJobQueueFinished;
 - (void)stopSelected;
 - (void)updateStoppableState;
 - (NSNumber *)queueCount;
+
+/** Files of the latest run: those in the list, plus those removed from it with Clear Completed */
+- (IOFileStats)currentRunStats;
+@property (readonly) BOOL isScanningFolders;
 
 @property (readonly, copy) NSArray *fileTypes;
 @property (readonly) BOOL isBusy, isStoppable;

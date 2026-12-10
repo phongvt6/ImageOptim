@@ -11,6 +11,8 @@ NS_ASSUME_NONNULL_BEGIN
 - (void)wait;
 - (void)cleanup;
 - (NSNumber *)queueCount;
+/** Some dropped folder is still being searched for images */
+- (BOOL)isScanningFolders;
 @property (assign, atomic) BOOL isBusy;
 
 - (nullable instancetype)initWithCPUs:(NSInteger)cpus dirs:(NSInteger)dirs files:(NSInteger)fileops defaults:(NSUserDefaults *)defaults;

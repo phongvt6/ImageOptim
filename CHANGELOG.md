@@ -8,6 +8,21 @@ App chỉ hiểu: tiêu đề (#, ##, ###), gạch đầu dòng (- ), **đậm**
 
 ImagoOptim PVT là bản chỉnh sửa của ImageOptim 1.9.3 do Phong Vt thực hiện. Bản mới nhất nằm trên cùng. Mã nguồn: [github.com/phongvt6/ImageOptim](https://github.com/phongvt6/ImageOptim), nhánh `chay-song-song`.
 
+## PVT 1.2 — 10/12/2026
+
+### Biết đã nén được bao nhiêu phần trăm
+
+- Đầu dòng trạng thái giờ hiện tiến độ, ví dụ `1.234 of 30.000 files done (4%)`. Phần trăm làm tròn xuống, nên chỉ hiện 100% khi mọi ảnh đều xong.
+- Khi app còn đang quét thư mục, tổng số ảnh có thêm dấu `+` và dòng chữ "still scanning folders", vì tổng vẫn đang tăng.
+- Bấm Clear Completed giữa chừng không làm mất số liệu: ảnh đã bỏ khỏi danh sách vẫn được tính vào tiến độ và vào dung lượng đã tiết kiệm.
+- Số liệu tính theo từng lượt. Thả thêm thư mục khi lượt trước còn chạy thì được cộng dồn vào lượt đó. Thả khi mọi ảnh đã xong thì lô mới được đếm lại từ đầu.
+- Cửa sổ hẹp thì dòng trạng thái bị cắt bớt; di chuột lên để xem đủ.
+
+### Không bị chậm khi cửa sổ bị che
+
+- Trước đây, khi cửa sổ app nằm sau cửa sổ khác, macOS cho app "ngủ" (App Nap): ảnh nén chậm hẳn đi, danh sách và dòng trạng thái ngừng cập nhật. Giờ trong lúc nén, app báo cho macOS biết là đang làm việc. Thử một lần 300 ảnh với cửa sổ bị che: 7 giây trước đây, còn 2 giây.
+- Trong lúc nén, Mac cũng không tự ngủ giữa chừng một lô lớn; màn hình vẫn tắt bình thường. Nén xong thì Mac lại ngủ như thường.
+
 ## PVT 1.1 — 10/12/2026
 
 ### Thả thư mục lớn vào không còn bị treo

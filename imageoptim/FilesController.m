@@ -33,6 +33,27 @@ static NSString *kIMDraggedRowIndexesPboardType = @"com.imageoptim.rows";
 
     NSHashTable *seenPathHashes;
     ResultsDb *db;
+
+    NSUInteger currentRun;
+    IOFileStats clearedStats; // files of currentRun removed with Clear Completed
+    id<NSObject> busyActivity;
+}
+
+static void IOFileStatsAdd(IOFileStats *stats, JobProxy *f) {
+    stats->files++;
+    if (f.isDone || (f.isFailed && !f.isBusy)) {
+        stats->finishedFiles++;
+    }
+    const NSUInteger bytes = [f.byteSizeOriginal unsignedIntegerValue];
+    const NSUInteger optimized = [f.byteSizeOptimized unsignedIntegerValue];
+    if (bytes && optimized && (bytes != optimized || f.isDone)) {
+        const double savedFraction = 1.0 - (double)optimized / (double)bytes;
+        stats->maxSavedFraction = MAX(stats->maxSavedFraction, savedFraction);
+        stats->savedFractionSum += savedFraction;
+        stats->bytesOriginal += bytes;
+        stats->bytesOptimized += optimized;
+        stats->optimizedFiles++;
+    }
 }
 
 @synthesize isBusy, isStoppable;
@@ -290,6 +311,9 @@ static NSString *kIMDraggedRowIndexesPboardType = @"com.imageoptim.rows";
         return NO;
     }
 
+    // filesOnly means the files come from scanning a folder dropped earlier, so they join its run
+    const NSUInteger run = [self runForFilesAddedByUser:!filesOnly];
+
     NSMutableArray<JobProxy *> *toAdd = [NSMutableArray arrayWithCapacity:[paths count]];
 
     BOOL allOK = YES;
@@ -317,6 +341,7 @@ static NSString *kIMDraggedRowIndexesPboardType = @"com.imageoptim.rows";
             JobProxy *old = [self findFileByPath:path];
             if (old) {
                 if (![old isBusy]) {
+                    old.run = run;
                     [jobQueue addJob:old.job];
                 }
             } else {
@@ -327,6 +352,7 @@ static NSString *kIMDraggedRowIndexesPboardType = @"com.imageoptim.rows";
                     f.displayName = displayName;
                 }
                 JobProxy *jobProxy = [[JobProxy alloc] initWithJob:f];
+                jobProxy.run = run;
                 [toAdd addObject:jobProxy];
                 [jobQueue addJob:f];
             }
@@ -343,6 +369,34 @@ static NSString *kIMDraggedRowIndexesPboardType = @"com.imageoptim.rows";
 
 - (NSNumber *)queueCount {
     return [jobQueue queueCount];
+}
+
+/** The status bar counts the files of one run: files added in one go, plus any added while those
+    are still being optimized. Files added when nothing is left to do start a new run. */
+- (NSUInteger)runForFilesAddedByUser:(BOOL)byUser {
+    @synchronized(self) {
+        if (byUser && [[jobQueue queueCount] integerValue] == 0) {
+            currentRun++;
+            clearedStats = (IOFileStats){0};
+        }
+        return currentRun;
+    }
+}
+
+- (IOFileStats)currentRunStats {
+    @synchronized(self) {
+        IOFileStats stats = clearedStats;
+        for (JobProxy *f in [self content]) {
+            if (f.run == currentRun) {
+                IOFileStatsAdd(&stats, f);
+            }
+        }
+        return stats;
+    }
+}
+
+- (BOOL)isScanningFolders {
+    return [jobQueue isScanningFolders];
 }
 
 - (void)stopSelected {
@@ -392,6 +446,10 @@ static NSString *kIMDraggedRowIndexesPboardType = @"com.imageoptim.rows";
         for (JobProxy *f in [self arrangedObjects]) {
             if (f.isDone) {
                 [set addIndex:i];
+                // keep counting them in the status bar: they are done, just no longer listed
+                if (f.run == currentRun) {
+                    IOFileStatsAdd(&clearedStats, f);
+                }
             }
             i++;
         }
@@ -434,10 +492,15 @@ static NSString *kIMDraggedRowIndexesPboardType = @"com.imageoptim.rows";
             jobs = [self content];
         }
 
+        NSUInteger run = 0;
         for (JobProxy *f in jobs) {
             if (!f.isBusy && (!optimized || f.isOptimized)) {
+                if (!anyStarted) { // only now, so that a click that starts nothing keeps the status bar
+                    run = [self runForFilesAddedByUser:YES];
+                    anyStarted = YES;
+                }
+                f.run = run;
                 [jobQueue addJob:f.job];
-                anyStarted = YES;
             }
         }
     }
@@ -452,6 +515,16 @@ static NSString *kIMDraggedRowIndexesPboardType = @"com.imageoptim.rows";
         [self willChangeValueForKey:@"isBusy"];
         isBusy = currentlyBusy;
         [self didChangeValueForKey:@"isBusy"];
+
+        // While working, opt out of App Nap: with the window behind other windows, macOS would slow
+        // the app down and stop updating the list, for hours in a big batch. This also keeps the Mac
+        // from falling asleep in the middle of a batch (the display can still sleep).
+        if (currentlyBusy && !busyActivity) {
+            busyActivity = [[NSProcessInfo processInfo] beginActivityWithOptions:NSActivityUserInitiated reason:@"Optimizing images"];
+        } else if (!currentlyBusy && busyActivity) {
+            [[NSProcessInfo processInfo] endActivity:busyActivity];
+            busyActivity = nil;
+        }
 
         [self updateStoppableState];
     }

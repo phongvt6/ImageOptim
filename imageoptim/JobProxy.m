@@ -183,7 +183,9 @@ static id nullToNil(id maybeNull) {
 }
 
 - (nonnull id)copyWithZone:(nullable NSZone *)zone {
-    return [[JobProxy allocWithZone:zone] initWithJob:job];
+    JobProxy *copy = [[JobProxy allocWithZone:zone] initWithJob:job];
+    copy.run = self.run;
+    return copy;
 }
 
 + (NSArray<NSString *> *)propertiesToProxy {

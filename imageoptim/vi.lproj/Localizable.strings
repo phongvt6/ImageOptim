@@ -47,3 +47,9 @@
 
 /* title of the window that shows CHANGELOG.md */
 "What’s New" = "Có gì mới";
+
+/* progress, status bar */
+"%@ of %@ files done (%@)" = "Xong %1$@/%2$@ ảnh (%3$@)";
+
+/* progress while more files are being found, status bar */
+"%@ of %@+ files done (still scanning folders)" = "Xong %1$@/%2$@+ ảnh (đang quét thư mục)";

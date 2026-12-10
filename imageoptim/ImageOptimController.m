@@ -108,8 +108,13 @@ static void appendFormatNameIfLossyEnabled(NSUserDefaults *defs, NSString *name,
     defaultText = statusBarLabel.stringValue;
     NSByteCountFormatter *sizeFormatter = [[NSByteCountFormatter alloc] init];
 
-    static NSNumberFormatter *percFormatter;
+    static NSNumberFormatter *percFormatter, *countFormatter, *progressFormatter;
     percFormatter = [NSNumberFormatter new];
+    countFormatter = [NSNumberFormatter new];
+    countFormatter.numberStyle = NSNumberFormatterDecimalStyle;
+    progressFormatter = [NSNumberFormatter new];
+    progressFormatter.numberStyle = NSNumberFormatterPercentStyle;
+    progressFormatter.maximumFractionDigits = 0;
 
     if (quitWhenDone) {
         defaultText = NSLocalizedString(@"ImageOptim will quit when optimizations are complete", @"status bar");
@@ -124,36 +129,13 @@ static void appendFormatNameIfLossyEnabled(NSUserDefaults *defs, NSString *name,
         NSString *str = defaultText;
         BOOL selectable = NO;
         @synchronized(self->filesController) {
-            long long bytesTotal = 0, optimizedTotal = 0;
-            double optimizedFractionTotal = 0, maxOptimizedFraction = 0;
-            NSUInteger optimizedFileCount = 0;
-            BOOL anyBusyFiles = false;
+            const IOFileStats stats = [self->filesController currentRunStats];
+            const long long bytesTotal = stats.bytesOriginal, optimizedTotal = stats.bytesOptimized;
+            const double maxOptimizedFraction = stats.maxSavedFraction;
 
-            NSArray *content = [self->filesController content];
-            for (JobProxy *f in content) {
-                assert([f isKindOfClass:[JobProxy class]]);
-
-                if (!anyBusyFiles && [f isBusy]) {
-                    anyBusyFiles = YES;
-                }
-
-                const NSUInteger bytes = [f.byteSizeOriginal unsignedIntegerValue];
-                const NSUInteger optimized = [f.byteSizeOptimized unsignedIntegerValue];
-                if (bytes && optimized && (bytes != optimized || [f isDone])) {
-                    const double optimizedFraction = 1.0 - (double)optimized / (double)bytes;
-                    if (optimizedFraction > maxOptimizedFraction) {
-                        maxOptimizedFraction = optimizedFraction;
-                    }
-                    optimizedFractionTotal += optimizedFraction;
-                    bytesTotal += bytes;
-                    optimizedTotal += optimized;
-                    optimizedFileCount++;
-                }
-            }
-
-            if (optimizedFileCount > 1 && bytesTotal) {
+            if (stats.optimizedFiles > 1 && bytesTotal) {
                 const double savedTotal = 1.0 - (double)optimizedTotal / (double)bytesTotal;
-                const double savedAvg = optimizedFractionTotal / (double)optimizedFileCount;
+                const double savedAvg = stats.savedFractionSum / (double)stats.optimizedFiles;
                 if (savedTotal > 0.001) {
                     if (savedTotal * 0.8 > savedAvg) {
                         overallAvg = YES;
@@ -192,8 +174,24 @@ static void appendFormatNameIfLossyEnabled(NSUserDefaults *defs, NSString *name,
                                                      NSLocalizedString(@"Lossy minification enabled", @"status bar"),
                                                      [arr componentsJoinedByString:@", "]];
                 }
-            } else if (anyBusyFiles) {
+            } else if (self->filesController.isBusy) {
                 str = @"";
+            }
+
+            // How far along: "1,234 of 30,000 files done (4%)", in front of the rest
+            if (stats.files > 1) {
+                NSString *done = [countFormatter stringFromNumber:@(stats.finishedFiles)];
+                NSString *total = [countFormatter stringFromNumber:@(stats.files)];
+                NSString *progress;
+                if (self->filesController.isScanningFolders) {
+                    progress = [NSString stringWithFormat:NSLocalizedString(@"%@ of %@+ files done (still scanning folders)", @"progress while more files are being found, status bar"), done, total];
+                } else {
+                    // rounded down, so it says 100% only when every file is done
+                    const double fraction = (double)(stats.finishedFiles * 100 / stats.files) / 100.0;
+                    progress = [NSString stringWithFormat:NSLocalizedString(@"%@ of %@ files done (%@)", @"progress, status bar"), done, total, [progressFormatter stringFromNumber:@(fraction)]];
+                }
+                str = (str.length && str != defaultText) ? [NSString stringWithFormat:@"%@ · %@", progress, str] : progress;
+                selectable = YES;
             }
 
             // that was also in KVO, but caused deadlocks there. Here it's deferred.
@@ -203,6 +201,7 @@ static void appendFormatNameIfLossyEnabled(NSUserDefaults *defs, NSString *name,
         dispatch_async(dispatch_get_main_queue(), ^() {
             [self->statusBarLabel setStringValue:str];
             [self->statusBarLabel setSelectable:selectable];
+            self->statusBarLabel.toolTip = selectable ? str : nil; // whole text, when the window is too narrow for it
         });
         usleep(100000); // 1/10th of a sec to avoid updating statusbar as fast as possible (100% cpu on the statusbar alone is ridiculous)
     });
