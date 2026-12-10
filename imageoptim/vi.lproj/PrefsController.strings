@@ -55,3 +55,9 @@
 /* Quality setting slider "PNG quality"; ObjectID = "kE2-GK-JIe"; */
 "kE2-GK-JIe.title" = "PNG: Chất lượng";
 
+
+/* Class = "NSButtonCell"; title = "Convert photos saved as PNG to JPEG"; ObjectID = "CvtPngCell"; */
+"CvtPngCell.title" = "Chuyển ảnh chụp lưu dạng PNG sang JPEG";
+
+/* Class = "NSTextFieldCell"; title = "Only photos without transparency. IMG.png becomes IMG.jpg and the PNG goes to the Trash, so links to the old name stop working."; ObjectID = "CvtTipTxt"; */
+"CvtTipTxt.title" = "Chỉ ảnh chụp, không có phần trong suốt. IMG.png thành IMG.jpg, file PNG vào Thùng rác — chỗ nào đang dẫn tới tên cũ sẽ không mở được nữa.";

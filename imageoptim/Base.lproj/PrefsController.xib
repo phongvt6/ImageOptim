@@ -582,6 +582,36 @@
                                                 <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
                                             </textFieldCell>
                                         </textField>
+                                        <button translatesAutoresizingMaskIntoConstraints="NO" id="Cvt-Pn-gJp">
+                                            <rect key="frame" x="118" y="92" width="300" height="18"/>
+                                            <constraints>
+                                                <constraint firstAttribute="height" constant="14" id="Cvt-h1-btn"/>
+                                            </constraints>
+                                            <buttonCell key="cell" type="check" title="Convert photos saved as PNG to JPEG" bezelStyle="regularSquare" imagePosition="left" lineBreakMode="truncatingTail" inset="2" id="CvtPngCell">
+                                                <behavior key="behavior" changeContents="YES" doesNotDimImage="YES" lightByContents="YES"/>
+                                                <font key="font" metaFont="system"/>
+                                            </buttonCell>
+                                            <connections>
+                                                <binding destination="300" name="value" keyPath="values.ConvertPngPhotosToJpeg" id="Cvt-bN-dVl">
+                                                    <dictionary key="options">
+                                                        <bool key="NSAllowsEditingMultipleValuesSelection" value="NO"/>
+                                                        <bool key="NSRaisesForNotApplicableKeys" value="NO"/>
+                                                    </dictionary>
+                                                </binding>
+                                            </connections>
+                                        </button>
+                                        <textField horizontalHuggingPriority="251" verticalHuggingPriority="750" allowsCharacterPickerTouchBarItem="YES" translatesAutoresizingMaskIntoConstraints="NO" id="Cvt-Tx-tFd">
+                                            <rect key="frame" x="136" y="54" width="460" height="28"/>
+                                            <constraints>
+                                                <constraint firstAttribute="height" constant="28" id="Cvt-h2-txt"/>
+                                                <constraint firstAttribute="width" constant="460" id="Cvt-w2-txt"/>
+                                            </constraints>
+                                            <textFieldCell key="cell" controlSize="small" lineBreakMode="wordWrapping" sendsActionOnEndEditing="YES" title="Only photos without transparency. IMG.png becomes IMG.jpg and the PNG goes to the Trash, so links to the old name stop working." id="CvtTipTxt">
+                                                <font key="font" metaFont="smallSystem"/>
+                                                <color key="textColor" name="secondaryLabelColor" catalog="System" colorSpace="catalog"/>
+                                                <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
+                                            </textFieldCell>
+                                        </textField>
                                         <textField verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" allowsCharacterPickerTouchBarItem="YES" translatesAutoresizingMaskIntoConstraints="NO" id="z4S-g9-Q0f">
                                             <rect key="frame" x="567" y="170" width="28" height="10"/>
                                             <constraints>
@@ -886,6 +916,10 @@
                                         <constraint firstItem="231" firstAttribute="trailing" secondItem="188" secondAttribute="trailing" id="tH4-qh-uAf"/>
                                         <constraint firstItem="cYx-VD-SW3" firstAttribute="baseline" secondItem="5Ah-J5-74w" secondAttribute="baseline" id="tUl-As-6v9"/>
                                         <constraint firstItem="LMH-fi-gMg" firstAttribute="top" secondItem="B5L-0o-JLA" secondAttribute="bottom" constant="8" id="v8L-fp-Hp2"/>
+                                        <constraint firstItem="Cvt-Pn-gJp" firstAttribute="top" secondItem="3T2-dM-tWr" secondAttribute="bottom" constant="30" id="Cvt-c1-top"/>
+                                        <constraint firstItem="Cvt-Pn-gJp" firstAttribute="leading" secondItem="B5L-0o-JLA" secondAttribute="leading" id="Cvt-c2-led"/>
+                                        <constraint firstItem="Cvt-Tx-tFd" firstAttribute="top" secondItem="Cvt-Pn-gJp" secondAttribute="bottom" constant="8" id="Cvt-c3-top"/>
+                                        <constraint firstItem="Cvt-Pn-gJp" firstAttribute="leading" secondItem="Cvt-Tx-tFd" secondAttribute="leading" constant="-18" id="Cvt-c4-led"/>
                                         <constraint firstItem="cYx-VD-SW3" firstAttribute="leading" secondItem="tAP-Sd-Xea" secondAttribute="trailing" constant="12" id="vOo-ZI-uMv"/>
                                         <constraint firstItem="Bpe-mx-U1d" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="178" secondAttribute="leading" constant="12" id="vqw-yC-rt2"/>
                                         <constraint firstItem="189" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="178" secondAttribute="leading" constant="12" id="xLD-hd-aAq"/>

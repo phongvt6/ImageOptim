@@ -12,6 +12,11 @@
 }
 @end
 
+static id nullToNil(id maybeNull) {
+    if (maybeNull == [NSNull null]) return nil;
+    return maybeNull;
+}
+
 @implementation JobProxy
 
 - (instancetype)initWithJob:(Job *)aJob {
@@ -93,12 +98,8 @@
 }
 
 - (NSString *)fileName {
-    return [job fileName];
-}
-
-static id nullToNil(id maybeNull) {
-    if (maybeNull == [NSNull null]) return nil;
-    return maybeNull;
+    NSString *name = nullToNil([props objectForKey:@"fileName"]);
+    return name ? name : [job fileName];
 }
 
 - (NSString *)statusText {
@@ -192,6 +193,7 @@ static id nullToNil(id maybeNull) {
     return @[
         @"bestToolName",
         @"byteSizeOptimized",
+        @"fileName", // changes when a PNG is converted to JPEG
         @"byteSizeOriginal",
         @"isBusy",
         @"isDone",

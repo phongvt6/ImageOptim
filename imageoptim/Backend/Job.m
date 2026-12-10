@@ -18,6 +18,7 @@
 #import "Workers/SvgoWorker.h"
 #import "Workers/SvgcleanerWorker.h"
 #import "Workers/GuetzliWorker.h"
+#import "Workers/PngToJpegWorker.h"
 #import <sys/xattr.h>
 #import "log.h"
 #include "ResultsDb.h"
@@ -51,6 +52,13 @@
 @implementation Job {
     BOOL preservePermissions;
     BOOL preserveDates;
+    NSURL *convertedFromPath; // the PNG this file was converted from, until reverted
+    NSString *convertedFromDisplayName;
+    BOOL savedInNewFormat;
+}
+
++ (NSSet *)keyPathsForValuesAffectingFileName {
+    return [NSSet setWithObjects:@"displayName", @"filePath", nil];
 }
 
 @synthesize workersPreviousResults, filePath, displayName, statusText, statusOrder, statusImageName, bestToolName, isFailed, isDone;
@@ -297,6 +305,22 @@
 
     NSFileManager *fm = [NSFileManager defaultManager];
     NSError *err = nil;
+
+    if (convertedFromPath) {
+        // Converted from PNG: move the PNG back from the Trash, and the JPEG made from it to the Trash
+        if ([fm fileExistsAtPath:convertedFromPath.path] || ![fm moveItemAtURL:revertFile.path toURL:convertedFromPath error:&err]) {
+            IOWarn(@"Can't put back %@ from %@: %@", convertedFromPath.path, revertFile.path, err);
+            return NO;
+        }
+        [self trashFileAtURL:filePath resultingItemURL:nil error:&err];
+        self.filePath = convertedFromPath;
+        self.displayName = convertedFromDisplayName;
+        convertedFromPath = nil;
+        [self setNewFileInitial:[revertFile copyOfPath:self.filePath]];
+        [self setStatus:@"noopt" order:6 text:NSLocalizedString(@"Reverted to original", @"tooltip")];
+        return YES;
+    }
+
     NSURL *newFilePath = nil;
     if (![fm replaceItemAtURL:filePath withItemAtURL:revertFile.path backupItemName:nil options:NSFileManagerItemReplacementUsingNewMetadataOnly resultingItemURL:&newFilePath error:&err]) {
         IOWarn(@"Can't revert: %@ due to %@", revertFile.path, err);
@@ -312,8 +336,91 @@
     return YES;
 }
 
+/** NAME.jpg next to NAME.png, or NAME-1.jpg, NAME-2.jpg… if that name is taken */
+- (NSURL *)unusedPathForExtension:(NSString *)extension {
+    NSFileManager *fm = [NSFileManager defaultManager];
+    NSURL *dir = [filePath URLByDeletingLastPathComponent];
+    NSString *base = [filePath.lastPathComponent stringByDeletingPathExtension];
+    NSURL *path = [dir URLByAppendingPathComponent:[base stringByAppendingPathExtension:extension]];
+    for (int i = 1; [fm fileExistsAtPath:path.path] && i < 1000; i++) {
+        path = [dir URLByAppendingPathComponent:[[NSString stringWithFormat:@"%@-%d", base, i] stringByAppendingPathExtension:extension]];
+    }
+    return path;
+}
+
+/** A PNG photo converted to JPEG: write NAME.jpg, then move NAME.png to the Trash */
+- (BOOL)saveResultInNewFormat:(File *)fileToSave extension:(NSString *)extension {
+    NSFileManager *fm = [NSFileManager defaultManager];
+    NSError *error = nil;
+    NSURL *originalPath = filePath;
+
+    if (![fm isWritableFileAtPath:[originalPath URLByDeletingLastPathComponent].path]) {
+        IOWarn("The file %@ is in non-writeable directory", originalPath.path);
+        return NO;
+    }
+
+    NSData *data = [NSData dataWithContentsOfURL:fileToSave.path];
+    if (!data || [data length] != fileToSave.byteSize || [data length] < 30) {
+        IOWarn("Unable to read %@ completely", fileToSave.path);
+        return NO;
+    }
+
+    NSURL *newPath = [self unusedPathForExtension:extension];
+    // Atomic: written under a temporary name and renamed, so a crash never leaves half a file
+    if (![data writeToURL:newPath options:NSDataWritingAtomic error:&error]) {
+        IOWarn("Can't write %@: %@", newPath.path, error);
+        return NO;
+    }
+
+    NSDictionary *originalAttributes = [fm attributesOfItemAtPath:originalPath.path error:nil];
+    NSMutableDictionary *attributes = [NSMutableDictionary new];
+    if (preserveDates && originalAttributes) {
+        if (originalAttributes.fileCreationDate) attributes[NSFileCreationDate] = originalAttributes.fileCreationDate;
+        if (originalAttributes.fileModificationDate) attributes[NSFileModificationDate] = originalAttributes.fileModificationDate;
+    }
+    if (preservePermissions && originalAttributes[NSFilePosixPermissions]) {
+        attributes[NSFilePosixPermissions] = originalAttributes[NSFilePosixPermissions];
+    }
+    if (attributes.count && ![fm setAttributes:attributes ofItemAtPath:newPath.path error:&error]) {
+        IOWarn("Could not copy dates and permissions to %@: %@", newPath.path, error);
+    }
+    NSArray *tags = nil;
+    if ([originalPath getResourceValue:&tags forKey:NSURLTagNamesKey error:nil] && tags.count) {
+        [newPath setResourceValue:tags forKey:NSURLTagNamesKey error:nil]; // Finder tags
+    }
+
+    NSURL *trashedPath = nil;
+    if (![self trashFileAtURL:originalPath resultingItemURL:&trashedPath error:&error]) {
+        IOWarn("Can't trash %@ %@, keeping it instead of the converted file", originalPath.path, error);
+        [fm removeItemAtURL:newPath error:nil];
+        return NO;
+    }
+    if (!self.revertFile && trashedPath) {
+        File *previous = self.unoptimizedInput;
+        self.revertFile = [previous copyOfPath:trashedPath size:previous.byteSize];
+    }
+
+    convertedFromPath = originalPath;
+    convertedFromDisplayName = displayName;
+    NSString *oldName = originalPath.lastPathComponent;
+    if ([displayName hasSuffix:oldName]) { // e.g. "Album/IMG_1.png"
+        self.displayName = [[displayName substringToIndex:displayName.length - oldName.length] stringByAppendingString:newPath.lastPathComponent];
+    } else if (displayName) { // Finder hides the extension
+        self.displayName = [fm displayNameAtPath:newPath.path];
+    }
+    self.filePath = newPath;
+    self.savedOutput = [fileToSave copyOfPath:newPath size:fileToSave.byteSize];
+    [self setFileOptimized:nil];
+    return YES;
+}
+
 - (BOOL)saveResult {
     File *fileToSave = self.wipInput;
+    savedInNewFormat = NO;
+    if (fileToSave->fileType == FILETYPE_JPEG && self.unoptimizedInput->fileType == FILETYPE_PNG) {
+        savedInNewFormat = [self saveResultInNewFormat:fileToSave extension:@"jpg"];
+        return savedInNewFormat;
+    }
     @try {
         NSFileManager *fm = [NSFileManager defaultManager];
 
@@ -475,7 +582,9 @@
         BOOL saved = [self saveResult];
         self.isDone = YES;
         [self stopAllWorkers];
-        if (saved) {
+        if (saved && savedInNewFormat) {
+            [self setStatus:@"ok" order:7 text:[NSString stringWithFormat:NSLocalizedString(@"Converted to JPEG with %@. The PNG is in the Trash.", @"tooltip"), bestToolName]];
+        } else if (saved) {
             [self setStatus:@"ok" order:7 text:[NSString stringWithFormat:NSLocalizedString(@"Optimized successfully with %@", @"tooltip"), bestToolName]];
         } else {
             [self setError:NSLocalizedString(@"Optimized file could not be saved", @"tooltip")];
@@ -577,10 +686,16 @@
         });
     }
 
+    PngToJpegWorker *converter = nil;
     switch (input->fileType) {
     case FILETYPE_PNG:
         if (hasBeenRunBefore) {
             level++;
+        }
+
+        if ([defs boolForKey:@"ConvertPngPhotosToJpeg"]) {
+            converter = [[PngToJpegWorker alloc] initWithFile:self];
+            [runFirst addObject:converter];
         }
 
         if (lossyEnabled) {
@@ -625,6 +740,19 @@
             ZopfliWorker *zw = [[ZopfliWorker alloc] initWithLevel:level defaults:defs file:self];
             zw.alternativeStrategy = hasBeenRunBefore;
             [worker_list addObject:zw];
+        }
+
+        if (converter) {
+            // Whether the PNG becomes a JPEG is known only once the converter has run: queue the
+            // tools for both, each doing nothing if the file turns out to be of the other type
+            for (Worker *w in [runFirst arrayByAddingObjectsFromArray:worker_list]) {
+                if (w != converter) w.onlyForFileType = FILETYPE_PNG;
+            }
+            NSMutableArray *jpegWorkers = [NSMutableArray new];
+            if ([defs boolForKey:@"JpegOptimEnabled"]) [jpegWorkers addObject:[[JpegoptimWorker alloc] initWithDefaults:defs file:self]];
+            if ([defs boolForKey:@"JpegTranEnabled"]) [jpegWorkers addObject:[[JpegtranWorker alloc] initWithDefaults:defs file:self]];
+            for (Worker *w in jpegWorkers) w.onlyForFileType = FILETYPE_JPEG;
+            [worker_list addObjectsFromArray:jpegWorkers];
         }
         break;
     case FILETYPE_JPEG:

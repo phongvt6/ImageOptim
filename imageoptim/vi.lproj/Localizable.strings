@@ -53,3 +53,5 @@
 
 /* progress while more files are being found, status bar */
 "%@ of %@+ files done (still scanning folders)" = "Xong %1$@/%2$@+ ảnh (đang quét thư mục)";
+
+"Converted to JPEG with %@. The PNG is in the Trash." = "Đã chuyển sang JPEG bằng %@. File PNG nằm trong Thùng rác.";

@@ -55,11 +55,16 @@
     }
 }
 
+- (BOOL)handlesCurrentFileType {
+    File *input = job.wipInput;
+    return !self.onlyForFileType || !input || input->fileType == self.onlyForFileType;
+}
+
 - (void)main {
     [job updateStatusOfWorker:self running:YES];
 
     @try {
-        if (![self isCancelled]) {
+        if (![self isCancelled] && [self handlesCurrentFileType]) {
             if (![self canSkip]) {
                 [self run];
                 if (![self isCancelled] && !job.isFailed) {

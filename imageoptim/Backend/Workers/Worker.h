@@ -20,6 +20,9 @@
 // as long as there are more queued operations than processing threads.
 @property (atomic, strong) NSOperation *nextOperation;
 @property (atomic, strong) Job *job;
+/** If set (an IOFileType), the worker does nothing when the file being optimized is of another
+    type, e.g. PNG tools after a PNG photo has been converted to JPEG */
+@property (atomic, assign) NSInteger onlyForFileType;
 
 - (instancetype)initWithFile:(Job *)aFile;
 

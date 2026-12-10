@@ -4,6 +4,8 @@
 <dict>
 	<key>LossyEnabled</key>
 	<false/>
+	<key>ConvertPngPhotosToJpeg</key>
+	<false/>
 	<key>JpegOptimMaxQuality</key>
 	<integer>80</integer>
 	<key>PngMinQuality</key>

@@ -8,6 +8,18 @@ App chỉ hiểu: tiêu đề (#, ##, ###), gạch đầu dòng (- ), **đậm**
 
 ImagoOptim PVT là bản chỉnh sửa của ImageOptim 1.9.3 do Phong Vt thực hiện. Bản mới nhất nằm trên cùng. Mã nguồn: [github.com/phongvt6/ImageOptim](https://github.com/phongvt6/ImageOptim), nhánh `chay-song-song`.
 
+## PVT 1.3 — 10/12/2026
+
+### Chuyển ảnh chụp lưu dạng PNG sang JPEG
+
+- Tuỳ chọn mới trong Settings → Quality: **Convert photos saved as PNG to JPEG**. Mặc định tắt.
+- Khi bật, app xem từng ảnh PNG và chỉ chuyển ảnh chụp: ảnh không có phần trong suốt, từ khoảng 500×500 điểm ảnh trở lên, và bản JPEG nhỏ hơn 40% bản PNG. Chữ, biểu đồ, logo, ảnh chụp màn hình và icon trong suốt vẫn giữ PNG, vì JPEG làm nhoè nét chữ và đường viền.
+- Ảnh PNG chứa chữ nhưng lưu không nén (rất nặng) cũng không bị nhầm là ảnh chụp: app so bản JPEG với bản PNG đã nén đúng cách, không chỉ với file gốc.
+- Ảnh được chuyển ở chất lượng cao, rồi nén tiếp theo mức JPEG quality như mọi ảnh JPEG khác. Lần thử: một ảnh chụp 2000×1333 từ 2,2 MB còn 69 KB; một ảnh 1812×2000 từ 3,5 MB còn 266 KB. Mắt thường không phân biệt được với bản gốc (PSNR 43–50 dB). Màu giữ đúng, kể cả ảnh có hồ sơ màu Display P3.
+- `IMG.png` thành `IMG.jpg`. Nếu đã có `IMG.jpg` thì đặt tên `IMG-1.jpg`, không ghi đè file nào. Ngày tạo, ngày sửa, quyền truy cập và tag Finder giữ như file gốc.
+- File PNG gốc được chuyển vào Thùng rác. **Revert to Original** (menu File) đưa file PNG về chỗ cũ và đưa file JPEG vào Thùng rác.
+- Lưu ý: vì đuôi file đổi, trang web, tài liệu hay danh mục nào đang dẫn tới `IMG.png` sẽ không tìm thấy ảnh nữa. Nên bật cho thư mục ảnh lưu trữ, không bật cho thư mục mã nguồn website.
+
 ## PVT 1.2 — 10/12/2026
 
 ### Biết đã nén được bao nhiêu phần trăm
