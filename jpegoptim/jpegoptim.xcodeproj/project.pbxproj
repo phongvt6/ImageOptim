@@ -11,6 +11,10 @@
 		5A16639A1B529A8B00DF7D3C /* misc.c in Sources */ = {isa = PBXBuildFile; fileRef = 5A1663991B529A8B00DF7D3C /* misc.c */; };
 		5A8167B50EA11E3F00962CF2 /* src/jpegoptim.c in Sources */ = {isa = PBXBuildFile; fileRef = 5A8167840EA11E3F00962CF2 /* src/jpegoptim.c */; };
 		5AA49DB5111CC25500137D50 /* libimageoptimjpeg.dylib in Frameworks */ = {isa = PBXBuildFile; fileRef = 5AA49DB0111CC23000137D50 /* libimageoptimjpeg.dylib */; };
+		5AF1B0002C0000000000B000 /* jpegsrc.c in Sources */ = {isa = PBXBuildFile; fileRef = 5AF1A0002C0000000000A000 /* jpegsrc.c */; };
+		5AF1B0012C0000000000B001 /* jpegmarker.c in Sources */ = {isa = PBXBuildFile; fileRef = 5AF1A0012C0000000000A001 /* jpegmarker.c */; };
+		5AF1B0022C0000000000B002 /* jpegmpf.c in Sources */ = {isa = PBXBuildFile; fileRef = 5AF1A0022C0000000000A002 /* jpegmpf.c */; };
+		5AF1B0032C0000000000B003 /* stripai.c in Sources */ = {isa = PBXBuildFile; fileRef = 5AF1A0032C0000000000A003 /* stripai.c */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -46,6 +50,10 @@
 		5A81674F0EA11E3F00962CF2 /* jconfig.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = jconfig.h; path = ../libjpeg/jconfig.h; sourceTree = SOURCE_ROOT; };
 		5A8167840EA11E3F00962CF2 /* src/jpegoptim.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = src/jpegoptim.c; sourceTree = SOURCE_ROOT; };
 		8DD76FB20486AB0100D96B5E /* jpegoptim */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; includeInIndex = 0; path = jpegoptim; sourceTree = BUILT_PRODUCTS_DIR; };
+		5AF1A0002C0000000000A000 /* jpegsrc.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = jpegsrc.c; path = src/jpegsrc.c; sourceTree = "<group>"; };
+		5AF1A0012C0000000000A001 /* jpegmarker.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = jpegmarker.c; path = src/jpegmarker.c; sourceTree = "<group>"; };
+		5AF1A0022C0000000000A002 /* jpegmpf.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = jpegmpf.c; path = src/jpegmpf.c; sourceTree = "<group>"; };
+		5AF1A0032C0000000000A003 /* stripai.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; name = stripai.c; path = src/stripai.c; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -87,6 +95,10 @@
 				5A1663971B529A6100DF7D3C /* jpegdest.c */,
 				5A1663991B529A8B00DF7D3C /* misc.c */,
 				5A8167840EA11E3F00962CF2 /* src/jpegoptim.c */,
+				5AF1A0002C0000000000A000 /* jpegsrc.c */,
+				5AF1A0012C0000000000A001 /* jpegmarker.c */,
+				5AF1A0022C0000000000A002 /* jpegmpf.c */,
+				5AF1A0032C0000000000A003 /* stripai.c */,
 			);
 			name = jpegoptim;
 			sourceTree = "<group>";
@@ -193,6 +205,10 @@
 				5A1663981B529A6100DF7D3C /* jpegdest.c in Sources */,
 				5A16639A1B529A8B00DF7D3C /* misc.c in Sources */,
 				5A8167B50EA11E3F00962CF2 /* src/jpegoptim.c in Sources */,
+				5AF1B0002C0000000000B000 /* jpegsrc.c in Sources */,
+				5AF1B0012C0000000000B001 /* jpegmarker.c in Sources */,
+				5AF1B0022C0000000000B002 /* jpegmpf.c in Sources */,
+				5AF1B0032C0000000000B003 /* stripai.c in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -242,6 +258,26 @@
 					"HAVE_GETOPT_H=1",
 					"HAVE_GETOPT_LONG=1",
 					"HAVE_LABS=1",
+					"HAVE_STRING_H=1",
+					"HAVE_SYS_STAT_H=1",
+					"HAVE_SYS_TYPES_H=1",
+					"HAVE_SYS_WAIT_H=1",
+					"HAVE_SYS_TIME_H=1",
+					"HAVE_FCNTL_H=1",
+					"HAVE_LIBGEN_H=1",
+					"HAVE_FILENO=1",
+					"HAVE_FUTIMENS=1",
+					"HAVE_FUTIMES=1",
+					"HAVE_FCHMOD=1",
+					"HAVE_FCHOWN=1",
+					"HAVE_FORK=1",
+					"HAVE_WAIT=1",
+					"HAVE_MEMMEM=1",
+					"HAVE_LIBJPEG=1",
+					"HAVE_MOZJPEG=1",
+					"HAVE_JINT_DC_SCAN_OPT_MODE=1",
+					"SIZEOF_INT=4",
+					"SIZEOF_LONG=8",
 				);
 				GCC_WARN_ABOUT_MISSING_PROTOTYPES = NO;
 				GCC_WARN_SIGN_COMPARE = NO;
@@ -270,6 +306,26 @@
 					"HAVE_GETOPT_H=1",
 					"HAVE_GETOPT_LONG=1",
 					"HAVE_LABS=1",
+					"HAVE_STRING_H=1",
+					"HAVE_SYS_STAT_H=1",
+					"HAVE_SYS_TYPES_H=1",
+					"HAVE_SYS_WAIT_H=1",
+					"HAVE_SYS_TIME_H=1",
+					"HAVE_FCNTL_H=1",
+					"HAVE_LIBGEN_H=1",
+					"HAVE_FILENO=1",
+					"HAVE_FUTIMENS=1",
+					"HAVE_FUTIMES=1",
+					"HAVE_FCHMOD=1",
+					"HAVE_FCHOWN=1",
+					"HAVE_FORK=1",
+					"HAVE_WAIT=1",
+					"HAVE_MEMMEM=1",
+					"HAVE_LIBJPEG=1",
+					"HAVE_MOZJPEG=1",
+					"HAVE_JINT_DC_SCAN_OPT_MODE=1",
+					"SIZEOF_INT=4",
+					"SIZEOF_LONG=8",
 				);
 				GCC_WARN_ABOUT_MISSING_PROTOTYPES = NO;
 				GCC_WARN_SIGN_COMPARE = NO;
