@@ -8,6 +8,10 @@ NSUserDefaults *IOSharedPrefs(void) {
 static void copyToDefs(const NSArray *__nonnull keys, const NSUserDefaults *__nonnull defs, NSUserDefaults *__nonnull shared) {
     for (NSString *key in keys) {
         id val = [defs objectForKey:key];
+        id old = [shared objectForKey:key];
+        if (val == old || [val isEqual:old]) {
+            continue; // unchanged; writing anyway costs a synchronous call to cfprefsd
+        }
         if (val) {
             [shared setObject:val forKey:key];
         } else {

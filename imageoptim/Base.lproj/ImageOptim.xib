@@ -246,6 +246,25 @@
                             </binding>
                         </connections>
                     </button>
+                    <button toolTip="Remove finished files from this list. The files themselves are kept." horizontalHuggingPriority="300" verticalHuggingPriority="750" horizontalCompressionResistancePriority="850" translatesAutoresizingMaskIntoConstraints="NO" id="pvT-clr-btn" userLabel="Clear Completed">
+                        <rect key="frame" x="330" y="6" width="112" height="25"/>
+                        <buttonCell key="cell" type="roundTextured" title="Clear Completed" bezelStyle="texturedRounded" alignment="center" borderStyle="border" inset="2" id="pvT-clr-cel">
+                            <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
+                            <font key="font" metaFont="system"/>
+                        </buttonCell>
+                        <constraints>
+                            <constraint firstAttribute="height" constant="22" id="pvT-clr-c03"/>
+                        </constraints>
+                        <accessibility description="Remove finished files from the list"/>
+                        <connections>
+                            <action selector="clearComplete:" target="230" id="pvT-clr-act"/>
+                            <binding destination="251" name="enabled" keyPath="arrangedObjects.@count" id="pvT-clr-bnd">
+                                <dictionary key="options">
+                                    <bool key="NSRaisesForNotApplicableKeys" value="NO"/>
+                                </dictionary>
+                            </binding>
+                        </connections>
+                    </button>
                     <customView translatesAutoresizingMaskIntoConstraints="NO" id="XNq-qc-Ci6" customClass="FadeView">
                         <rect key="frame" x="0.0" y="39" width="549" height="259"/>
                         <subviews>
@@ -292,7 +311,9 @@
                 <constraints>
                     <constraint firstItem="428" firstAttribute="centerY" secondItem="Chx-W4-45F" secondAttribute="centerY" id="1AA-I8-Vs0"/>
                     <constraint firstItem="428" firstAttribute="leading" secondItem="294" secondAttribute="trailing" constant="7" id="2aN-n3-2sI"/>
-                    <constraint firstItem="586" firstAttribute="leading" secondItem="428" secondAttribute="trailing" constant="8" id="4Q3-fw-7u9"/>
+                    <constraint firstItem="586" firstAttribute="leading" secondItem="pvT-clr-btn" secondAttribute="trailing" constant="8" id="4Q3-fw-7u9"/>
+                    <constraint firstItem="pvT-clr-btn" firstAttribute="leading" secondItem="428" secondAttribute="trailing" constant="8" id="pvT-clr-c01"/>
+                    <constraint firstItem="pvT-clr-btn" firstAttribute="centerY" secondItem="586" secondAttribute="centerY" id="pvT-clr-c02"/>
                     <constraint firstItem="428" firstAttribute="width" secondItem="Chx-W4-45F" secondAttribute="width" id="7hW-ta-uGC"/>
                     <constraint firstAttribute="trailing" secondItem="236" secondAttribute="trailing" id="98K-BG-Ip3"/>
                     <constraint firstItem="XNq-qc-Ci6" firstAttribute="top" secondItem="236" secondAttribute="top" id="DyQ-wZ-c9v"/>

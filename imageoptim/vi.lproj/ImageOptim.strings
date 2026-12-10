@@ -199,3 +199,9 @@
 
 /* Menu Item "What’s New in ImagoOptim PVT" */
 "pvT-cl-mnu.title" = "Có gì mới trong ImagoOptim PVT";
+
+/* Class = "NSButtonCell"; title = "Clear Completed"; ObjectID = "pvT-clr-cel"; */
+"pvT-clr-cel.title" = "Xoá ảnh đã xong";
+
+/* Class = "NSButton"; ibShadowedToolTip = "Remove finished files from this list. The files themselves are kept."; ObjectID = "pvT-clr-btn"; */
+"pvT-clr-btn.ibShadowedToolTip" = "Bỏ các ảnh đã nén xong khỏi danh sách. File ảnh vẫn giữ nguyên.";

@@ -567,9 +567,13 @@
     NSMutableArray *worker_list = [NSMutableArray new];
     NSInteger level = [defs integerForKey:@"AdvPngLevel"]; // AdvPNG setting is reused for all tools now
     BOOL lossyEnabled = [defs boolForKey:@"LossyEnabled"];
-    if (lossyEnabled) {
+    if (lossyEnabled && ![defs boolForKey:@"LossyUsed"]) {
+        // Write only once: every write posts NSUserDefaultsDidChangeNotification on the
+        // main thread, and with thousands of files that alone froze the app.
         dispatch_async(dispatch_get_main_queue(), ^() {
-            [defs setBool:YES forKey:@"LossyUsed"];
+            if (![defs boolForKey:@"LossyUsed"]) {
+                [defs setBool:YES forKey:@"LossyUsed"];
+            }
         });
     }
 
@@ -661,6 +665,12 @@
     }
 
     BOOL isQueueUnderUtilized = queue.operationCount < queue.maxConcurrentOperationCount;
+    // A long queue means a big batch, e.g. a folder with thousands of images. Then work through
+    // files in the order they were added, so folders finish one after another (starting bigger
+    // files first only shortens small batches). Each new file gets the lowest priority, so new
+    // files wait first-in first-out, while files already started keep normal priority for their
+    // later steps and finish first.
+    BOOL isLongQueue = queue.operationCount > 1000;
 
     for (Worker *w in worker_list) {
         // generally optimizers that have side effects should always be run first, one at a time
@@ -696,13 +706,16 @@
     }
 #pragma GCC diagnostic pop
     NSOperation *saveOp = [[Save alloc] initWithTarget:self selector:@selector(saveResultAndUpdateStatus) object:nil];
+    // Saving shares its queue with inspecting files that are still waiting. Save first: otherwise,
+    // with thousands of files added, finished results wait until every file has been inspected.
+    saveOp.queuePriority = NSOperationQueuePriorityVeryHigh;
 
     Worker *previousWorker = nil;
     for (Worker *w in runFirst) {
         if (previousWorker) {
             [w addDependency:previousWorker];
             previousWorker.nextOperation = w;
-        } else if ([input isSmall]) {
+        } else if (isLongQueue || [input isSmall]) {
             [w setQueuePriority:NSOperationQueuePriorityVeryLow];
         } else if (![input isLarge]) {
             [w setQueuePriority:NSOperationQueuePriorityLow];
@@ -716,6 +729,8 @@
     for (Worker *w in runLater) {
         if (runFirstDependency) {
             [w addDependency:runFirstDependency];
+        } else if (isLongQueue) {
+            [w setQueuePriority:NSOperationQueuePriorityVeryLow];
         }
         if (previousWorker) {
             previousWorker.nextOperation = w;

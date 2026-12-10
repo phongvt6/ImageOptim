@@ -7,6 +7,7 @@
 #import "FilesController.h"
 #import "log.h"
 #import "Backend/DirScanner.h"
+#import "Backend/TempFile.h"
 #import "RevealButtonCell.h"
 #import "ResultsDb.h"
 #import "JobQueue.h"
@@ -76,8 +77,14 @@ static NSString *kIMDraggedRowIndexesPboardType = @"com.imageoptim.rows";
 
     [jobQueue cleanup];
 
-    NSArray *content = [self content];
-    [content makeObjectsPerformSelector:@selector(cleanup)];
+    // Only files being optimized right now have temporary files to delete. Cleaning up every file
+    // also notified the list of each change, which made quitting take seconds with thousands of files.
+    for (JobProxy *f in [self content]) {
+        Job *job = f.job;
+        if ([job.wipInput isKindOfClass:[TempFile class]]) {
+            [job cleanup];
+        }
+    }
 }
 
 - (NSDragOperation)tableView:(NSTableView *)atableView
@@ -271,6 +278,10 @@ static NSString *kIMDraggedRowIndexesPboardType = @"com.imageoptim.rows";
 
 /** filesOnly indicates that paths do not contain any directories or symlinks */
 - (BOOL)addURLs:(NSArray<NSURL *> *)paths filesOnly:(BOOL)filesOnly {
+    return [self addURLs:paths filesOnly:filesOnly displayNames:nil];
+}
+
+- (BOOL)addURLs:(NSArray<NSURL *> *)paths filesOnly:(BOOL)filesOnly displayNames:(NSArray *)displayNames {
     if (!isEnabled || !paths) {
         return NO;
     }
@@ -284,7 +295,9 @@ static NSString *kIMDraggedRowIndexesPboardType = @"com.imageoptim.rows";
     BOOL allOK = YES;
     NSFileManager *fm = filesOnly ? nil : [NSFileManager defaultManager];
 
+    NSUInteger nextIndex = 0;
     for (NSURL *relpath in paths) {
+        NSUInteger index = nextIndex++;
         NSURL *path;
         BOOL isDir = NO;
 
@@ -309,6 +322,10 @@ static NSString *kIMDraggedRowIndexesPboardType = @"com.imageoptim.rows";
             } else {
                 [seenPathHashes addObject:path]; // used by findFileByPath
                 Job *f = [[Job alloc] initWithFilePath:path resultsDatabase:db];
+                id displayName = index < displayNames.count ? displayNames[index] : nil;
+                if ([displayName isKindOfClass:[NSString class]]) {
+                    f.displayName = displayName;
+                }
                 JobProxy *jobProxy = [[JobProxy alloc] initWithJob:f];
                 [toAdd addObject:jobProxy];
                 [jobQueue addJob:f];

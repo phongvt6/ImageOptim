@@ -18,6 +18,8 @@ extern NSString *const kJobQueueFinished;
 - (BOOL)addURLs:(NSArray<NSURL *> *)paths;
 - (BOOL)addPaths:(NSArray<NSString *> *)paths;
 - (BOOL)addURLs:(NSArray<NSURL *> *)paths filesOnly:(BOOL)t;
+/** displayNames: name to list each file under (same order as paths), or NSNull to use the file's own */
+- (BOOL)addURLs:(NSArray<NSURL *> *)paths filesOnly:(BOOL)t displayNames:(NSArray *)displayNames;
 
 - (void)moveObjectsInArrangedObjectsFromIndexes:(NSIndexSet *)indexSet
                                         toIndex:(NSUInteger)insertIndex;

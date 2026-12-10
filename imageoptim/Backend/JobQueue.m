@@ -79,6 +79,9 @@
     [dirWorkerQueue cancelAllOperations];
     [fileIOQueue cancelAllOperations];
     [cpuQueue cancelAllOperations];
+    // Saving moves the original file aside under a temporary name for a moment. Let saves that
+    // have already started finish, or quitting right then leaves the file only under that name.
+    [fileIOQueue waitUntilAllOperationsAreFinished];
 }
 
 - (void)wait {

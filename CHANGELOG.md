@@ -8,6 +8,29 @@ App chỉ hiểu: tiêu đề (#, ##, ###), gạch đầu dòng (- ), **đậm**
 
 ImagoOptim PVT là bản chỉnh sửa của ImageOptim 1.9.3 do Phong Vt thực hiện. Bản mới nhất nằm trên cùng. Mã nguồn: [github.com/phongvt6/ImageOptim](https://github.com/phongvt6/ImageOptim), nhánh `chay-song-song`.
 
+## PVT 1.1 — 10/12/2026
+
+### Thả thư mục lớn vào không còn bị treo
+
+- Sửa lỗi có từ app gốc làm app đơ khi thả thư mục có hàng nghìn ảnh. Khi bật nén giảm chất lượng, cứ mỗi ảnh app lại ghi một cài đặt, và mỗi lần ghi kéo theo 14 lần đồng bộ cài đặt ngay trên luồng giao diện: 30.000 ảnh là khoảng 420.000 lần. Giờ app chỉ ghi khi giá trị thật sự thay đổi.
+- Thử với 2.000 folder, mỗi folder 15 ảnh: trước đây giao diện bận 100% suốt thời gian chạy, giờ hơn 90% thời gian là rảnh. App nén được 6.000–8.000 ảnh nhỏ mỗi phút.
+- Lô nhỏ cũng nhanh hơn chút: 400 ảnh mất 13,5 giây thay vì 15 giây.
+
+### Nén lần lượt từng folder
+
+- App quét thư mục theo thứ tự tên như Finder (album2 trước album10): ảnh trong một folder trước, rồi tới các folder con. Với lô lớn, ảnh được nén đúng thứ tự đã quét, nên các folder xong lần lượt từng cái. Dừng giữa chừng thì các folder đầu đã xong trọn vẹn.
+- Danh sách hiện kèm tên folder: `album0001/IMG_0001.jpg` thay vì chỉ `IMG_0001.jpg`.
+- Ảnh nén xong được ghi ra đĩa ngay, không phải chờ app kiểm tra hết các ảnh còn lại.
+
+### Nút xoá ảnh đã xong
+
+- Thêm nút **Clear Completed** cạnh nút Again: bỏ các ảnh đã nén xong khỏi danh sách cho gọn, còn file ảnh thì giữ nguyên. Trước đây lệnh này bị giấu trong menu Edit, phải giữ phím Option mới thấy.
+
+### An toàn hơn khi thoát giữa chừng
+
+- Lúc ghi đè một ảnh, app tạm đổi tên ảnh gốc thành file ẩn `.TÊN~imageoptim` trong chớp mắt. Nếu app bị tắt đúng lúc đó, ảnh biến mất khỏi chỗ cũ (dù vẫn còn trong file ẩn). Giờ khi thoát, app chờ các ảnh đang ghi dở ghi xong. Nếu lần trước app bị tắt ngang (treo máy, mất điện), lần quét sau sẽ tự trả file ẩn về đúng tên.
+- Thoát app khi danh sách có hàng chục nghìn ảnh mất 1–2 giây thay vì khoảng 9 giây.
+
 ## PVT 1.0 — 10/12/2026
 
 ### Nhanh hơn nhiều khi nén cả loạt ảnh
